@@ -1,4 +1,4 @@
-/* FinoxOS — feuille de style du site vitrine
+/* Avizo 360 — feuille de style du site vitrine
    Graphite + or, Montserrat. Les écrans du CRM sont des illustrations en HTML/CSS. */
 
 :root {
@@ -44,7 +44,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line-soft);
 }
 .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
-.logo { font-weight: 800; letter-spacing: .08em; text-decoration: none; font-size: 18px; }
+.logo { font-weight: 800; letter-spacing: .01em; white-space: nowrap; text-decoration: none; font-size: 18px; }
 .logo span { color: var(--gold); }
 .nav-links { display: flex; gap: 20px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500; }
