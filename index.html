@@ -3,1806 +3,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FINOX OS — L'OS de l'Assurance au Québec</title>
-<meta name="description" content="On jonglait avec 10 logiciels qui se parlaient pas. Alors on a tout reconstruit. FINOX OS — ABF, IA, signatures, conformité AMF, tout intégré. Plus simple. Meilleur. En tout point.">
+<title>FinoxOS — Le CRM complet du conseiller en services financiers</title>
+<meta name="description" content="FinoxOS&nbsp;: prospection, appels, textos, courriels, rendez-vous, ABF, conformité AMF et gestion de cabinet dans une seule plateforme bâtie au Québec par des conseillers, pour des conseillers.">
+<link rel="alternate" hreflang="en" href="/en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=JetBrains+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <script>try{if(localStorage.getItem("finox-lang")==="en"){location.replace("/en")}}catch(e){}</script>
 </head>
 <body>
 
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-<div class="noise-overlay"></div>
-<canvas id="particle-canvas"></canvas>
-
-<!-- ═══════════════════════════════════════════ NAV ════ -->
-<nav id="nav">
-  <a href="#" class="nav-logo">FINOX<span class="logo-accent">·</span>OS</a>
-  <div class="crm-nav-wrap">
-    <div class="crm-nav-track" id="crm-nav-track">
-      <div class="crm-nav-line"></div>
-      <div class="crm-nav-line-fill" id="crm-nav-line-fill"></div>
-      <!-- PLATEFORME -->
-      <div class="crm-nav-group">
-        <div class="crm-nav-group-label">Plateforme</div>
-        <div class="crm-nav-items">
-          <a href="#showcase" class="crm-nav-item" data-section="showcase">
-            <div class="crm-nav-circle"><span>⚡</span></div>
-            <div class="crm-nav-label">Dashboard</div>
-          </a>
-          <a href="#pulse" class="crm-nav-item" data-section="pulse">
-            <div class="crm-nav-circle"><span>💓</span></div>
-            <div class="crm-nav-label">Pulse Vital</div>
-          </a>
-        </div>
-      </div>
-      <!-- ANALYSE -->
-      <div class="crm-nav-group">
-        <div class="crm-nav-group-label">Analyse</div>
-        <div class="crm-nav-items">
-          <a href="#abf" class="crm-nav-item" data-section="abf">
-            <div class="crm-nav-circle"><span>📋</span></div>
-            <div class="crm-nav-label">ABF</div>
-          </a>
-        </div>
-      </div>
-      <!-- AUTOMATISATION -->
-      <div class="crm-nav-group">
-        <div class="crm-nav-group-label">Automatisation</div>
-        <div class="crm-nav-items">
-          <a href="#ai" class="crm-nav-item" data-section="ai">
-            <div class="crm-nav-circle"><span>🤖</span></div>
-            <div class="crm-nav-label">IA</div>
-          </a>
-          <a href="#comm" class="crm-nav-item" data-section="comm">
-            <div class="crm-nav-circle"><span>📞</span></div>
-            <div class="crm-nav-label">Communication</div>
-          </a>
-        </div>
-      </div>
-      <!-- GESTION -->
-      <div class="crm-nav-group">
-        <div class="crm-nav-group-label">Gestion</div>
-        <div class="crm-nav-items">
-          <a href="#timeline" class="crm-nav-item" data-section="timeline">
-            <div class="crm-nav-circle"><span>📅</span></div>
-            <div class="crm-nav-label">Timeline</div>
-          </a>
-          <a href="#opps" class="crm-nav-item" data-section="opps">
-            <div class="crm-nav-circle"><span>🎯</span></div>
-            <div class="crm-nav-label">Opportunités</div>
-          </a>
-          <a href="#conf" class="crm-nav-item" data-section="conf">
-            <div class="crm-nav-circle"><span>📄</span></div>
-            <div class="crm-nav-label">Documents</div>
-          </a>
-          <a href="#cabinet" class="crm-nav-item" data-section="cabinet">
-            <div class="crm-nav-circle"><span>🏛️</span></div>
-            <div class="crm-nav-label">Cabinet</div>
-          </a>
-        </div>
-      </div>
-      <!-- CALCULATEURS -->
-      <div class="crm-nav-group">
-        <div class="crm-nav-group-label">Calculateurs</div>
-        <div class="crm-nav-items">
-          <a href="#tools" class="crm-nav-item" data-section="tools">
-            <div class="crm-nav-circle"><span>🧮</span></div>
-            <div class="crm-nav-label">Outils</div>
-          </a>
-        </div>
-      </div>
-      <!-- AVENIR -->
-      <div class="crm-nav-group">
-        <div class="crm-nav-group-label">Avenir</div>
-        <div class="crm-nav-items">
-          <a href="#cta" class="crm-nav-item" data-section="cta">
-            <div class="crm-nav-circle"><span>🚀</span></div>
-            <div class="crm-nav-label">Accès</div>
-          </a>
-        </div>
-      </div>
+<nav class="nav">
+  <div class="wrap">
+    <a href="#" class="logo">FINOX<span>·</span>OS</a>
+    <div class="nav-links">
+      <a href="#prospection">Prospection</a>
+      <a href="#communications">Communications</a>
+      <a href="#abf">ABF</a>
+      <a href="#conformite">Conformité</a>
+      <a href="#cabinets">Cabinets</a>
+      <a href="#securite">Sécurité</a>
     </div>
+    <div class="lang-switch"><a href="/" data-lang="fr" class="on">FR</a><a href="/en" data-lang="en">EN</a></div>
+    <a href="#demo" class="btn small">Réserver une démo</a>
   </div>
-  <a href="#cta" class="nav-cta-btn">
-    <div class="live-dot"></div>Accès anticipé
-  </a>
-  <div class="lang-switch"><a href="/" class="on" data-lang="fr">FR</a><a href="/en" data-lang="en">EN</a></div>
 </nav>
 
-<!-- ═══════════════════════════════════════════ HERO ═══ -->
-<section class="hero" id="home">
-  <div class="hero-grid-bg"></div>
-  <div class="corner tl"></div><div class="corner tr"></div>
-  <div class="corner bl"></div><div class="corner br"></div>
-  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
-
-  <div class="hero-inner">
-    <div class="hero-eyebrow">
-      <span>Construit par des courtiers qui en avaient assez · Québec</span>
-      <span class="arrow-anim">→</span>
-    </div>
-
-    <div class="hero-title-line">
-      <span class="hero-word" style="animation-delay:.48s">L'OS</span>
-      <span class="hero-word" style="animation-delay:.62s">&nbsp;complet</span>
-      <span class="hero-word" style="animation-delay:.76s;-webkit-text-stroke:1px rgba(237,232,220,.18);-webkit-text-fill-color:transparent">&nbsp;du</span>
-    </div>
-    <div class="hero-title-line hero-l2">
-      <span class="hero-word" style="animation-delay:.90s;font-weight:700;font-style:italic;background:linear-gradient(140deg,#FFF0B0 0%,#F0D070 30%,#C4A24A 65%,#7A6120 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">courtage.</span>
-    </div>
-    <div class="hero-title-line" style="margin-top:10px">
-      <span class="hero-word" style="animation-delay:1.04s;font-size:clamp(16px,2.5vw,36px);font-weight:300;color:var(--cd)">ABF · Signatures · IA · Conformité AMF · Tout intégré.</span>
-    </div>
-
-    <p class="hero-sub" style="animation-delay:1.28s">On jonglait avec 10 logiciels qui se parlaient pas. On passait nos soirées à remplir des formulaires au lieu de parler à nos clients. Alors on a <strong>tout reconstruit dans une seule plateforme</strong> — et on l'offre à tous les courtiers du Québec. <strong>Plus simple. Meilleur. En tout point.</strong></p>
-
-    <div class="hero-stats hero-stats-3" style="animation-delay:1.46s">
-      <div class="stat-item"><div class="stat-num hero-stat-num" data-target="80" data-suffix="%">0%</div><div class="stat-label">De l'admin, géré pour vous</div></div>
-      <div class="stat-item"><div class="stat-num hero-stat-num" data-target="30" data-suffix="h">0h</div><div class="stat-label">Récupérées par semaine</div></div>
-      <div class="stat-item"><div class="stat-num hero-stat-num" data-target="10" data-suffix="→1">0→1</div><div class="stat-label">Outils fusionnés en une plateforme</div></div>
-    </div>
-
-    <div class="hero-cta" style="animation-delay:1.65s">
-      <button class="btn-gold btn-gold-lg" onclick="openWaitlistModal()"><div class="btn-shine"></div>Rejoindre la waitlist →</button>
-      <div class="spots-bar-row">
-        <div class="spots-track"><div class="spots-fill" style="width:60.8%"></div></div>
-        152 / 250 places remplies
+<!-- ═════════ HERO ═════════ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Bâti au Québec, par des conseillers</span>
+      <h1>Votre journée de conseiller, <span class="gold">dans un seul système.</span></h1>
+      <p class="lead">Leads, appels, textos, courriels, rendez-vous, ABF, conformité AMF et suivi de vos clients&nbsp;: FinoxOS remplace la pile de logiciels qui ne se parlent pas. Vous ouvrez un écran le matin, et il vous dit quoi faire.</p>
+      <div class="hero-cta">
+        <a href="#demo" class="btn">Réserver une démo →</a>
+        <a href="#prospection" class="btn ghost">Voir les fonctionnalités</a>
       </div>
-      <p class="cta-note">Accès anticipé · AMF-compatible · Google Workspace fourni</p>
+      <p class="hero-note">En production dans des cabinets québécois · Loi 25 · AMF</p>
+    </div>
+
+    <!-- Illustration&nbsp;: tableau de bord du jour -->
+    <div class="mock" aria-label="Illustration du tableau de bord">
+      <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Tableau de bord du jour</span><span class="illu">Illustration</span></div>
+      <div class="dash">
+        <div class="dash-side"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mock-body">
+          <div class="m-between" style="margin-bottom:12px">
+            <div><div class="m-title">Bonjour 👋</div><div class="m-muted m-sm">Mardi 15 décembre · voici votre journée</div></div>
+            <span class="chip o">Objectif&nbsp;: 18 appels</span>
+          </div>
+          <div class="m-grid4" style="margin-bottom:12px">
+            <div class="m-card m-kpi"><b class="gold">18</b><span>appels à faire</span></div>
+            <div class="m-card m-kpi"><b>4</b><span>rendez-vous</span></div>
+            <div class="m-card m-kpi"><b>7</b><span>tâches</span></div>
+            <div class="m-card m-kpi"><b>12</b><span>opportunités</span></div>
+          </div>
+          <div class="m-grid2">
+            <div>
+              <div class="m-sm m-muted" style="margin-bottom:6px;font-weight:700">AGENDA</div>
+              <div class="list">
+                <div class="it"><span class="time">9:30</span><div class="grow"><b>Rencontre ABF</b><span class="m-muted m-sm">Famille Bélanger · visio</span></div></div>
+                <div class="it"><span class="time">11:00</span><div class="grow"><b>Signature</b><span class="m-muted m-sm">Karine Dufour</span></div></div>
+                <div class="it"><span class="time">14:00</span><div class="grow"><b>Révision annuelle</b><span class="m-muted m-sm">Mathieu Roy</span></div></div>
+              </div>
+            </div>
+            <div>
+              <div class="m-sm m-muted" style="margin-bottom:6px;font-weight:700">FILE D'APPELS</div>
+              <div class="list">
+                <div class="it"><span class="av o">SL</span><div class="grow"><b>Sophie Lemieux</b><span class="m-muted m-sm">Lead Meta · appel 3/9</span></div></div>
+                <div class="it"><span class="av">JP</span><div class="grow"><b>J.-F. Paquette</b><span class="m-muted m-sm">Google Ads · appel 1/9</span></div></div>
+                <div class="it"><span class="av">AC</span><div class="grow"><b>Audrey Côté</b><span class="m-muted m-sm">Rappel demandé · 10 h</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</header>
 
-  <div class="scroll-indicator">
-    <span>Découvrir</span>
-    <div class="scroll-mouse"></div>
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>10 → 1</b><span>une plateforme au lieu de 10 logiciels</span></div>
+    <div class="stat"><b>380+</b><span>contrôles automatiques à chaque mise en ligne</span></div>
+    <div class="stat"><b>8 000+</b><span>tests automatisés</span></div>
+    <div class="stat"><b>Loi 25</b><span>données protégées, accès contrôlés</span></div>
+  </div>
+</div>
+
+<!-- ═════════ PROSPECTION ═════════ -->
+<section id="prospection">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">01 · Prospection</span>
+      <h2>Vos leads arrivent, sont distribués et appelés. <span class="gold">Sans fichier Excel.</span></h2>
+      <p>Chaque lead entre dans le CRM, est attribué au bon conseiller et tombe dans une cadence d'appels. Vous n'avez plus à vous demander qui rappeler aujourd'hui.</p>
+    </div>
+
+    <div class="split">
+      <ul class="feat-list">
+        <li><span class="ic">→</span><div><b>Distribution automatique des leads</b><p>Les leads Google Ads, Meta et site web sont attribués selon les règles de votre cabinet, en temps réel.</p></div></li>
+        <li><span class="ic">↻</span><div><b>Cadences d'appels par statut</b><p>Chaque statut a sa cadence. Le cabinet la personnalise&nbsp;: nombre d'appels, jours, moments de la journée.</p></div></li>
+        <li><span class="ic">☰</span><div><b>File d'appels quotidienne</b><p>Le matin, votre liste est prête, triée par priorité. Vous appelez, le système suit.</p></div></li>
+        <li><span class="ic">✓</span><div><b>Conversions Google Ads et Meta</b><p>Quand un lead devient un rendez-vous ou un client, l'information remonte aux plateformes publicitaires. Vos campagnes apprennent qui sont vos vrais clients.</p></div></li>
+      </ul>
+      <!-- Illustration&nbsp;: pipeline -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Pipeline des leads</span><span class="illu">Illustration</span></div>
+        <div class="mock-body">
+          <div class="pipe">
+            <div class="pipe-col"><h4>Nouveau <span>6</span></h4>
+              <div class="pipe-card"><b>Sophie Lemieux</b><span class="chip b">Meta</span> <span class="m-muted">J2</span></div>
+              <div class="pipe-card"><b>J.-F. Paquette</b><span class="chip o">Google Ads</span></div>
+              <div class="pipe-card hide-sm"><b>Élise Gagné</b><span class="chip">Site web</span></div>
+            </div>
+            <div class="pipe-col"><h4>Contacté <span>4</span></h4>
+              <div class="pipe-card"><b>Audrey Côté</b><span class="chip b">Meta</span> <span class="m-muted">J4</span></div>
+              <div class="pipe-card"><b>Louis Bernier</b><span class="chip v">Référence</span></div>
+            </div>
+            <div class="pipe-col"><h4>RDV fixé <span>3</span></h4>
+              <div class="pipe-card"><b>Famille Bélanger</b><span class="chip g">Mardi 9:30</span></div>
+              <div class="pipe-card hide-sm"><b>Marc Lavoie</b><span class="chip g">Jeudi 13:00</span></div>
+            </div>
+            <div class="pipe-col"><h4>Proposition <span>2</span></h4>
+              <div class="pipe-card"><b>Karine Dufour</b><span class="chip o">À signer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split rev">
+      <ul class="feat-list">
+        <li><span class="ic">☎</span><div><b>Speed Dial</b><p>Vous enchaînez les appels de votre file sans chercher les numéros. Un clic pour le résultat, le suivant compose.</p></div></li>
+        <li><span class="ic">★</span><div><b>Coach de vente</b><p>Pendant l'appel, des repères simples selon l'étape du lead&nbsp;: quoi demander, quoi proposer.</p></div></li>
+        <li><span class="ic">▦</span><div><b>Éditeur de cadence</b><p>Le cabinet dessine sa cadence sur une grille&nbsp;: jours × Matin, Midi, PM, Soir. Le CRM calcule le reste.</p></div></li>
+      </ul>
+      <div class="stack">
+        <!-- Illustration&nbsp;: Speed Dial -->
+        <div class="mock">
+          <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Speed Dial · en appel</span><span class="illu">Illustration</span></div>
+          <div class="mock-body">
+            <div class="dial">
+              <div class="m-between">
+                <span class="dial-live">En appel · 02:14</span>
+                <span class="chip o">Appel 3 de 9</span>
+              </div>
+              <div class="m-row" style="margin-top:10px">
+                <span class="av o">SL</span>
+                <div><div class="m-title">Sophie Lemieux</div><div class="m-muted m-sm">Lead Meta · Assurance vie · (514) 555-0142</div></div>
+              </div>
+              <div class="dial-btns"><span>Muet</span><span>Note</span><span>Texto</span><span class="end">Raccrocher</span><span class="next">Suivant →</span></div>
+            </div>
+            <div class="m-row" style="flex-wrap:wrap;gap:6px;margin-top:10px">
+              <span class="chip">Pas de réponse</span><span class="chip">Message laissé</span><span class="chip g">RDV fixé</span><span class="chip o">Rappeler</span>
+            </div>
+            <div class="ai-box" style="margin-top:10px">
+              <div class="ai-tag">Coach de vente</div>
+              Demandez depuis quand son assurance n'a pas été revue. Proposez une rencontre de 30 minutes en visio.
+            </div>
+          </div>
+        </div>
+        <!-- Illustration&nbsp;: éditeur de cadence -->
+        <div class="mock">
+          <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Éditeur de cadence · statut «&nbsp;Nouveau lead&nbsp;»</span><span class="illu">Illustration</span></div>
+          <div class="mock-body">
+            <div class="cad">
+              <div class="h"></div><div class="h">Matin</div><div class="h">Midi</div><div class="h">PM</div><div class="h">Soir</div>
+              <div class="d">J1</div><div class="c on">☎</div><div class="c"></div><div class="c on">☎</div><div class="c"></div>
+              <div class="d">J2</div><div class="c on">☎</div><div class="c"></div><div class="c"></div><div class="c on">☎</div>
+              <div class="d">J3</div><div class="c"></div><div class="c on">☎</div><div class="c"></div><div class="c"></div>
+              <div class="d">J4</div><div class="c"></div><div class="c"></div><div class="c on">☎</div><div class="c"></div>
+              <div class="d">J5</div><div class="c on">☎</div><div class="c on">☎</div><div class="c"></div><div class="c on">☎</div>
+            </div>
+            <div class="cad-sum"><span class="code">2-2-1-1-3</span><span class="m-muted">· 9 appels sur 5 jours</span><span class="chip g" style="margin-left:auto">Enregistré</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════════════ WAITLIST MODAL ══════════════ -->
-<iframe name="zoho-crm-iframe" id="zoho-crm-iframe" style="display:none"></iframe>
-<div class="wl-overlay" id="wl-overlay" onclick="closeWaitlistModal(event)">
-  <div class="wl-modal" onclick="event.stopPropagation()">
-    <button class="wl-close" onclick="closeWaitlistModal()">&times;</button>
-    <div class="wl-header">
-      <div class="wl-eyebrow">Accès anticipé — Places limitées</div>
-      <h3 class="wl-title">Réservez votre place</h3>
-      <p class="wl-sub">Joignez-vous aux courtiers qui en ont assez de jongler avec 10 logiciels.</p>
+<!-- ═════════ COMMUNICATIONS ═════════ -->
+<section id="communications" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">02 · Communications</span>
+      <h2>Appels, textos, courriels et rencontres&nbsp;: <span class="gold">tout atterrit dans le dossier du client.</span></h2>
+      <p>Plus besoin de chercher dans votre téléphone, votre boîte Gmail et vos notes. La timeline 360° raconte toute la relation, et l'IA la résume en quelques lignes.</p>
     </div>
-    <div id="wl-form">
-      <form id="webform43836000007128795" action="https://crm.zohocloud.ca/crm/WebToContactForm"
-            name="WebToContacts43836000007128795" method="POST" target="zoho-crm-iframe"
-            accept-charset="UTF-8" onsubmit="javascript:document.charset='UTF-8'; return handleWaitlistSubmit(event)">
-        <!-- Zoho CRM hidden auth fields — ne pas modifier les type/style -->
+
+    <div class="split">
+      <!-- Illustration&nbsp;: timeline 360 -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Dossier client · Timeline 360°</span><span class="illu">Illustration</span></div>
+        <div class="mock-body">
+          <div class="m-row" style="margin-bottom:12px">
+            <span class="av o">NO</span>
+            <div style="flex:1"><div class="m-title">Nicolas Ouellet</div><div class="m-muted m-sm">41 ans · client depuis 2019 · 3 polices · 2 placements</div></div>
+            <span class="chip g hide-sm">Préfère les textos</span>
+          </div>
+          <div class="ai-box" style="margin-bottom:14px">
+            <div class="ai-tag">Résumé IA</div>
+            Client satisfait, 2 enfants. Hypothèque renouvelée en octobre&nbsp;: couverture vie à revoir. A demandé de l'info sur le REEE. Prochaine étape&nbsp;: rencontre de révision.
+          </div>
+          <div class="tl">
+            <div class="ev o"><div class="m-between"><b>Note AMF générée</b><span class="m-muted m-sm">aujourd'hui</span></div><div class="m-muted m-sm">Besoins discutés, recommandation expliquée, documents remis.</div></div>
+            <div class="ev b"><div class="m-between"><b>Rencontre Google Meet · 45 min</b><span class="m-muted m-sm">aujourd'hui</span></div><div class="m-muted m-sm">Transcription rattachée par l'extension Chrome</div></div>
+            <div class="ev g"><div class="m-between"><b>Texto envoyé</b><span class="m-muted m-sm">hier</span></div><div class="m-muted m-sm">«&nbsp;Parfait, à demain 14 h&nbsp;!&nbsp;»</div></div>
+            <div class="ev"><div class="m-between"><b>Appel sortant · 6 min</b><span class="m-muted m-sm">12 déc.</span></div><div class="m-muted m-sm">Enregistré et résumé</div></div>
+            <div class="ev v"><div class="m-between"><b>Courriel reçu</b><span class="m-muted m-sm">10 déc.</span></div><div class="m-muted m-sm">«&nbsp;Questions sur le REEE de Léa&nbsp;»</div></div>
+          </div>
+        </div>
+      </div>
+      <ul class="feat-list">
+        <li><span class="ic">☎</span><div><b>Téléphonie intégrée</b><p>RingCentral ou Quo directement dans le CRM&nbsp;: appels, enregistrements et historique au dossier.</p></div></li>
+        <li><span class="ic">✉</span><div><b>Textos depuis le CRM</b><p>Vos échanges texto sont au dossier, à côté des appels et des courriels.</p></div></li>
+        <li><span class="ic">✦</span><div><b>Réponses suggérées par l'IA</b><p>L'IA lit la conversation et vous propose une réponse. Vous relisez, vous ajustez, vous envoyez.</p></div></li>
+        <li><span class="ic">@</span><div><b>Onglet Courriel Gmail</b><p>Lisez et envoyez vos courriels Gmail sans quitter le dossier du client.</p></div></li>
+        <li><span class="ic">◧</span><div><b>Extension Chrome</b><p>Transcription de vos rencontres Google Meet et rattachement d'un courriel Gmail au bon dossier en un clic.</p></div></li>
+        <li><span class="ic">⊘</span><div><b>Préférences de contact respectées</b><p>Si un client ne veut pas de textos ou d'appels, les automatisations le respectent. Sans exception.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="split" style="margin-top:28px">
+      <!-- Illustration&nbsp;: réponse IA -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Textos · Audrey Côté</span><span class="illu">Illustration</span></div>
+        <div class="mock-body" style="display:grid;gap:8px">
+          <div class="bub out">Bonjour Audrey, je vous confirme notre rencontre jeudi à 13 h.</div>
+          <div class="bub in">Bonjour! Est-ce qu'on pourrait la déplacer en fin de journée? J'ai un imprévu.</div>
+          <div class="ai-box">
+            <div class="ai-tag">Réponse suggérée par l'IA</div>
+            Aucun problème! Je peux vous offrir jeudi 16 h 30 ou vendredi 9 h. Lequel vous convient le mieux?
+            <div class="m-row" style="margin-top:10px;gap:6px"><span class="chip o">Envoyer</span><span class="chip">Modifier</span><span class="chip">Autre suggestion</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Illustration&nbsp;: onglet courriel -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Dossier · Nicolas Ouellet</span><span class="illu">Illustration</span></div>
+        <div class="mock-body">
+          <div class="m-tabs"><span>Aperçu</span><span>Timeline</span><span class="on">Courriel</span><span>Documents</span><span class="hide-sm">ABF</span></div>
+          <div class="list">
+            <div class="it"><span class="av">NO</span><div class="grow"><b>Questions sur le REEE de Léa</b><span class="m-muted m-sm">Bonjour, j'aimerais comprendre la subvention…</span></div><span class="m-muted m-sm">10 déc.</span></div>
+            <div class="it"><span class="av o">Moi</span><div class="grow"><b>Re&nbsp;: Documents pour la révision</b><span class="m-muted m-sm">Voici le lien sécurisé pour déposer…</span></div><span class="m-muted m-sm">2 déc.</span></div>
+          </div>
+          <div class="m-card" style="margin-top:10px">
+            <div class="m-muted m-sm">À&nbsp;: Nicolas Ouellet</div>
+            <div style="margin:6px 0 10px">Bonjour Nicolas, voici le calcul REEE dont on a parlé…</div>
+            <div class="m-between"><span class="m-muted m-sm">Envoyé depuis votre Gmail</span><span class="chip o">Envoyer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ RENDEZ-VOUS ═════════ -->
+<section id="rendez-vous">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">03 · Rendez-vous</span>
+        <h2>Vos clients réservent eux-mêmes. <span class="gold">Jamais deux fois la même plage.</span></h2>
+        <ul class="feat-list" style="margin-top:28px">
+          <li><span class="ic">◷</span><div><b>Réservation en ligne sans double réservation</b><p>Le client voit seulement vos vraies disponibilités, synchronisées avec votre agenda.</p></div></li>
+          <li><span class="ic">▤</span><div><b>Types de rencontre</b><p>ABF, révision annuelle, signature, appel découverte&nbsp;: durée, mode (visio, bureau, téléphone) et questions propres à chacun.</p></div></li>
+          <li><span class="ic">⇄</span><div><b>Référer un client à un spécialiste</b><p>Un collègue en placement ou en collectif? Envoyez le client vers son agenda, le suivi reste au dossier.</p></div></li>
+          <li><span class="ic">⏰</span><div><b>Rappels automatiques</b><p>Courriel et texto avant la rencontre, selon les préférences du client. Moins de rendez-vous manqués.</p></div></li>
+        </ul>
+      </div>
+      <!-- Illustration&nbsp;: réservation -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Prendre rendez-vous</span><span class="illu">Illustration</span></div>
+        <div class="mock-body">
+          <div class="m-between" style="margin-bottom:12px"><div><div class="m-title">Rencontre ABF · 60 min</div><div class="m-muted m-sm">Visio ou au bureau</div></div><span class="chip g">Synchronisé</span></div>
+          <div class="cal">
+            <div class="h">Lun 21</div><div class="h">Mar 22</div><div class="h">Mer 23</div><div class="h">Jeu 24</div><div class="h">Ven 25</div>
+            <div class="s">9:00</div><div class="s x">9:00</div><div class="s">9:00</div><div class="s x">9:00</div><div class="s x">—</div>
+            <div class="s x">10:30</div><div class="s on">10:30</div><div class="s">10:30</div><div class="s">10:30</div><div class="s x">—</div>
+            <div class="s">13:00</div><div class="s">13:00</div><div class="s x">13:00</div><div class="s">13:00</div><div class="s x">—</div>
+            <div class="s">15:30</div><div class="s x">15:30</div><div class="s">15:30</div><div class="s x">15:30</div><div class="s x">—</div>
+          </div>
+          <div class="m-card" style="margin-top:12px">
+            <div class="m-between"><b>Mardi 22 · 10 h 30</b><span class="chip o">Confirmer</span></div>
+            <div class="m-muted m-sm" style="margin-top:4px">Rappel par texto 24 h avant · courriel 1 h avant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ABF ═════════ -->
+<section id="abf" class="alt">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <span class="eyebrow">04 · Analyse des besoins financiers</span>
+        <h2>Une ABF complète, <span class="gold">que le client peut remplir de son côté.</span></h2>
+        <ul class="feat-list" style="margin-top:28px">
+          <li><span class="ic">◉</span><div><b>ABF personnelle et corporative</b><p>Famille, revenus, dettes, actifs, objectifs, entreprise, actionnaires&nbsp;: tout au même endroit.</p></div></li>
+          <li><span class="ic">⌕</span><div><b>Registraire des entreprises du Québec</b><p>Retrouvez l'entreprise du client et préremplissez son dossier corporatif.</p></div></li>
+          <li><span class="ic">∑</span><div><b>Calculateurs intégrés</b><p>Assurance vie, maladies graves (propriété partagée), hypothèque, budget, REEE et profil d'investisseur.</p></div></li>
+          <li><span class="ic">🔒</span><div><b>Liens sécurisés pour le client</b><p>Le client remplit sa partie en ligne, de façon sécurisée. Vous arrivez à la rencontre préparé.</p></div></li>
+          <li><span class="ic">✦</span><div><b>Tarification assistée par l'IA</b><p>L'IA aide à préparer les soumissions à partir des besoins calculés.</p></div></li>
+        </ul>
+      </div>
+      <!-- Illustration&nbsp;: jauges ABF -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">ABF · Famille Bélanger</span><span class="illu">Illustration</span></div>
+        <div class="mock-body">
+          <div class="m-tabs"><span>Profil</span><span>Revenus</span><span>Actifs</span><span class="on">Besoins</span><span class="hide-sm">Recommandation</span></div>
+          <div class="gauges" style="margin-bottom:14px">
+            <div class="gauge"><div class="ring" style="--p:62" data-v="62&nbsp;%"></div><b>Assurance vie</b><span class="m-muted m-sm">400 k$ / 650 k$</span></div>
+            <div class="gauge"><div class="ring" style="--p:35;--c:var(--red)" data-v="35&nbsp;%"></div><b>Maladies graves</b><span class="m-muted m-sm">35 k$ / 100 k$</span></div>
+            <div class="gauge"><div class="ring" style="--p:80;--c:var(--green)" data-v="80&nbsp;%"></div><b>Invalidité</b><span class="m-muted m-sm">4 000 $ / 5 000 $</span></div>
+          </div>
+          <div class="list">
+            <div class="it"><div class="grow"><b>Fonds d'urgence</b><div class="bar" style="margin-top:6px"><i style="width:50%"></i></div></div><span class="m-muted m-sm">3 mois / 6</span></div>
+            <div class="it"><div class="grow"><b>REEE · Léa et Thomas</b><div class="bar" style="margin-top:6px"><i style="width:40%;background:var(--blue)"></i></div></div><span class="m-muted m-sm">Subvention à aller chercher</span></div>
+          </div>
+          <div class="m-row" style="margin-top:12px;gap:6px;flex-wrap:wrap"><span class="chip g">Partie client complétée</span><span class="chip o">Envoyer le lien sécurisé</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONFORMITÉ ═════════ -->
+<section id="conformite">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">05 · Conformité AMF</span>
+        <h2>Un dossier conforme, <span class="gold">sans y passer vos soirées.</span></h2>
+        <ul class="feat-list" style="margin-top:28px">
+          <li><span class="ic">±</span><div><b>Recommandations avec tolérance de 10&nbsp;%</b><p>Le CRM compare la recommandation au besoin calculé et signale tout écart au-delà de 10&nbsp;%.</p></div></li>
+          <li><span class="ic">✦</span><div><b>Lettre explicative générée par l'IA</b><p>Rédigée à partir de l'ABF, puis vérifiée contre le dossier pour qu'elle dise vrai.</p></div></li>
+          <li><span class="ic">⇆</span><div><b>Préavis de remplacement</b><p>Prérempli à partir des polices au dossier, prêt à signer.</p></div></li>
+          <li><span class="ic">✎</span><div><b>Notes AMF automatiques</b><p>Après chaque rencontre, une note structurée est prête. Vous relisez et vous approuvez.</p></div></li>
+          <li><span class="ic">✍</span><div><b>Signature électronique</b><p>Le client signe en ligne. Le document signé revient au dossier.</p></div></li>
+          <li><span class="ic">⇩</span><div><b>Export du dossier</b><p>Inspection ou demande du client&nbsp;: tout le dossier sort en un clic.</p></div></li>
+        </ul>
+      </div>
+      <!-- Illustration&nbsp;: checklist conformité -->
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Conformité · Karine Dufour</span><span class="illu">Illustration</span></div>
+        <div class="mock-body">
+          <div class="m-between" style="margin-bottom:12px"><div class="m-title">Dossier&nbsp;: 6 / 7 complété</div><span class="chip o">1 action</span></div>
+          <div class="bar" style="margin-bottom:14px"><i style="width:86%"></i></div>
+          <div class="chk">
+            <div class="it"><span class="ok">✓</span><span>ABF complétée et signée</span><span class="m-muted m-sm">3 déc.</span></div>
+            <div class="it"><span class="ok">✓</span><span>Profil d'investisseur</span><span class="m-muted m-sm">3 déc.</span></div>
+            <div class="it"><span class="ok">✓</span><span>Recommandation dans la tolérance</span><span class="chip g">écart 6&nbsp;%</span></div>
+            <div class="it"><span class="ok">✓</span><span>Lettre explicative vérifiée</span><span class="chip o">IA</span></div>
+            <div class="it"><span class="wait">!</span><span>Préavis de remplacement</span><span class="chip o">À signer</span></div>
+            <div class="it"><span class="ok">✓</span><span>Notes AMF de la rencontre</span><span class="m-muted m-sm">auto</span></div>
+            <div class="it"><span class="ok">✓</span><span>Consentements Loi 25</span><span class="m-muted m-sm">3 déc.</span></div>
+          </div>
+          <div class="m-row" style="margin-top:12px;gap:6px"><span class="chip o">Envoyer pour signature</span><span class="chip">Exporter le dossier</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CLIENTS & LISTE DE TRAVAIL ═════════ -->
+<section id="clients" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">06 · Clients et liste de travail</span>
+      <h2>Une seule liste pour tout ce qui vous attend. <span class="gold">Un clic pour le dossier.</span></h2>
+      <p>Contacts, tâches et opportunités dans la même liste de travail. Le volet «&nbsp;dossier rapide&nbsp;» s'ouvre à côté&nbsp;: vous agissez sans perdre votre place.</p>
+    </div>
+    <!-- Illustration&nbsp;: liste de travail -->
+    <div class="mock" style="margin-bottom:44px">
+      <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Liste de travail</span><span class="illu">Illustration</span></div>
+      <div class="mock-body">
+        <div class="m-row" style="gap:6px;margin-bottom:12px;flex-wrap:wrap"><span class="chip o">Tout · 23</span><span class="chip">Contacts · 9</span><span class="chip">Tâches · 7</span><span class="chip">Opportunités · 7</span></div>
+        <div class="wl">
+          <div class="list">
+            <div class="wl-row sel"><span class="chip o">Opportunité</span><div><b>Nicolas Ouellet</b> · <span class="m-muted">Hausse couverture vie</span></div><span class="m-muted m-sm">Auj.</span></div>
+            <div class="wl-row"><span class="chip b">Tâche</span><div><b>Karine Dufour</b> · <span class="m-muted">Faire signer le préavis</span></div><span class="m-muted m-sm">Auj.</span></div>
+            <div class="wl-row"><span class="chip g">Contact</span><div><b>Audrey Côté</b> · <span class="m-muted">Rappel demandé</span></div><span class="m-muted m-sm">10 h</span></div>
+            <div class="wl-row"><span class="chip o">Opportunité</span><div><b>Mathieu Roy</b> · <span class="m-muted">REER → CELI</span></div><span class="m-muted m-sm">Jeu.</span></div>
+            <div class="wl-row"><span class="chip b">Tâche</span><div><b>Famille Bélanger</b> · <span class="m-muted">Préparer la soumission</span></div><span class="m-muted m-sm">Ven.</span></div>
+          </div>
+          <div class="m-card">
+            <div class="ai-tag">Dossier rapide</div>
+            <div class="m-row" style="margin:6px 0 10px"><span class="av o">NO</span><div><b>Nicolas Ouellet</b><div class="m-muted m-sm">Préfère les textos · dernier contact&nbsp;: aujourd'hui</div></div></div>
+            <div class="m-grid2" style="margin-bottom:10px">
+              <div class="m-card m-kpi"><b>3</b><span>polices</span></div>
+              <div class="m-card m-kpi"><b>2</b><span>placements</span></div>
+            </div>
+            <div class="m-muted m-sm" style="margin-bottom:8px">Opportunités&nbsp;: Vie · REEE · Invalidité</div>
+            <div class="m-row" style="gap:6px;flex-wrap:wrap"><span class="chip o">Appeler</span><span class="chip">Texto</span><span class="chip">Courriel</span><span class="chip">Ouvrir le dossier</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Polices et placements</h3><p>Le portrait complet de chaque client&nbsp;: contrats d'assurance, placements, dates importantes.</p></div>
+      <div class="card"><h3>Opportunités par ligne d'affaires</h3><p>Vie, maladies graves, invalidité, placements, collectif&nbsp;: vous voyez ce qui reste à faire avec chaque client.</p></div>
+      <div class="card"><h3>Échange de documents sécurisé</h3><p>Le client dépose ses documents par un lien sécurisé. Fini les pièces jointes sensibles par courriel.</p></div>
+      <div class="card"><h3>Commissions</h3><p>Suivez vos commissions par client, par produit et par période.</p></div>
+      <div class="card"><h3>Liste de travail unique</h3><p>Contacts, tâches et opportunités triés par urgence, avec le volet dossier rapide.</p></div>
+      <div class="card"><h3>Tâches et rappels</h3><p>Chaque suivi a une date et un responsable. Rien ne tombe entre deux chaises.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ MULTI-CABINETS ═════════ -->
+<section id="cabinets">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">07 · Multi-cabinets</span>
+      <h2>Chaque cabinet travaille à sa façon. <span class="gold">La plateforme s'adapte.</span></h2>
+      <p>FinoxOS accueille plusieurs cabinets, chacun avec ses règles, ses équipes et ses données séparées.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Statuts personnalisés</h3><p>Le cabinet définit ses propres étapes, de «&nbsp;nouveau lead&nbsp;» à «&nbsp;client actif&nbsp;».</p></div>
+      <div class="card"><h3>Bibliothèque de modèles</h3><p>Courriels, textos et documents types, partagés dans le cabinet.</p></div>
+      <div class="card"><h3>Éditeur de cadence</h3><p>Une cadence par statut, dessinée sur une grille et appliquée automatiquement.</p></div>
+      <div class="card"><h3>Automatisations</h3><p>Rappels, relances et tâches qui se déclenchent seules, en respectant les préférences de contact.</p></div>
+      <div class="card"><h3>Équipes et délégations</h3><p>Adjointes, conseillers, directeurs&nbsp;: chacun voit et fait ce qui lui revient.</p></div>
+      <div class="card"><h3>Accès contrôlés</h3><p>Permissions par rôle. Les données d'un cabinet restent dans ce cabinet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SÉCURITÉ ═════════ -->
+<section id="securite" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">08 · Sécurité et fiabilité</span>
+      <h2>Les données de vos clients <span class="gold">méritent mieux qu'un fichier partagé.</span></h2>
+      <p>FinoxOS est construit selon la Loi 25 et vérifié en continu. Chaque changement est revu et testé avant d'arriver chez vous.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="num">Loi 25</div><h3>Protection des renseignements</h3><p>Consentements, accès par rôle, journalisation et données séparées par cabinet.</p></div>
+      <div class="card"><div class="num">Déc. 2026</div><h3>Audit de sécurité</h3><p>Un audit de sécurité complet de la plateforme a été réalisé en décembre 2026.</p></div>
+      <div class="card"><div class="num">380+</div><h3>Contrôles automatiques</h3><p>Exécutés après chaque mise en ligne pour confirmer que tout fonctionne.</p></div>
+      <div class="card"><div class="num">8 000+</div><h3>Tests automatisés</h3><p>Ils protègent les calculs, la conformité et vos données à chaque modification.</p></div>
+      <div class="card"><div class="num">100&nbsp;%</div><h3>Changements revus</h3><p>Aucun changement n'est mis en ligne sans être revu.</p></div>
+      <div class="card"><div class="num">🔒</div><h3>Liens sécurisés</h3><p>ABF, documents et signatures passent par des liens sécurisés, jamais par pièces jointes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ DÉMO ═════════ -->
+<section id="demo" class="cta">
+  <div class="wrap cta-box">
+    <div>
+      <span class="eyebrow">Réserver une démo</span>
+      <h2>Voyez votre journée <span class="gold">dans FinoxOS.</span></h2>
+      <p class="lead">30 minutes, en visio, avec un conseiller qui l'utilise tous les jours. On vous montre la prospection, l'ABF et la conformité avec des exemples concrets.</p>
+      <ul class="feat-list">
+        <li><span class="ic">✓</span><div><b>Une démo, pas un discours</b><p>On ouvre le système et on fait une vraie journée ensemble.</p></div></li>
+        <li><span class="ic">✓</span><div><b>Vos questions de conseiller</b><p>Cadences, AMF, Loi 25, migration de vos données&nbsp;: on y répond.</p></div></li>
+      </ul>
+    </div>
+    <div>
+      <iframe name="zoho-crm-iframe" id="zoho-crm-iframe" title="Envoi du formulaire" style="display:none"></iframe>
+      <form id="demo-form" class="form" action="https://crm.zohocloud.ca/crm/WebToContactForm" name="WebToContacts43836000007128795" method="POST" target="zoho-crm-iframe" accept-charset="UTF-8">
+        <!-- Champs techniques Zoho CRM — ne pas modifier -->
         <input type="text" style="display:none;" name="xnQsjsdp" value="07b79c088889c9c5879b69da765a408ac9f5925c2ccaa56c828400c843374273">
         <input type="hidden" name="zc_gad" id="zc_gad" value="">
         <input type="text" style="display:none;" name="xmIwtLD" value="e37808faf6677df188873fcf3e6d622aa8129549b28207a7c302778adae07591f8901a02488f83247455212a99bcd06b">
         <input type="text" style="display:none;" name="actionType" value="Q29udGFjdHM=">
         <input type="text" style="display:none;" name="returnURL" value="https://page-web-8rg.pages.dev">
-        <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
-        <div class="wl-fields">
-          <div class="wl-field">
-            <label class="wl-label" for="wl-fname">Prénom <span class="wl-req">*</span></label>
-            <input type="text" class="wl-input" id="wl-fname" name="First Name" placeholder="Jean" required maxlength="40">
-          </div>
-          <div class="wl-field">
-            <label class="wl-label" for="wl-lname">Nom <span class="wl-req">*</span></label>
-            <input type="text" class="wl-input" id="wl-lname" name="Last Name" placeholder="Tremblay" required maxlength="80">
-          </div>
-          <div class="wl-field">
-            <label class="wl-label" for="wl-email">Courriel <span class="wl-req">*</span></label>
-            <input type="email" class="wl-input" id="wl-email" name="Email" placeholder="exemple@domaine.com" required maxlength="100" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Format attendu : exemple@domaine.com">
-          </div>
-          <div class="wl-field">
-            <label class="wl-label" for="wl-phone">Téléphone <span class="wl-req">*</span></label>
-            <input type="tel" class="wl-input" id="wl-phone" name="Phone" placeholder="555-555-5555" required maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format attendu : 555-555-5555">
-          </div>
+        <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off">
+        <div class="two">
+          <label>Prénom<input type="text" name="First Name" required maxlength="40" autocomplete="given-name"></label>
+          <label>Nom<input type="text" name="Last Name" required maxlength="80" autocomplete="family-name"></label>
         </div>
-        <button type="submit" class="wl-submit">Réserver ma place →</button>
-        <!-- Zoho Analytics Tracking — ne pas supprimer -->
-        <script id="wf_anal" src="https://crm.zohopublic.ca/crm/WebFormAnalyticsServeServlet?rid=6b1d3171223b963d70b0d83ccd3e95a5e0c4c889eb4dd560468e1a9b1aae0f42a6ab946ebdff0b135963c121c837d990gid03dcd2e6c98a954d10b66e473aef3fe4cc8842cfa490ce338dda43683d7d02a6gid662fa347d462573d44d4036495c91592dfaf063c427817eaf0a6ba010503cd98gidcc48d639ba18ac9be7b21a374edae9e844be0625c49ef96ab35a21fc2f26c2e8&tw=a82e8fb21fec3c7ae34bfa8b63cf783ea738469e1fcb514510e6bc99e9da8a78"></script>
+        <label>Courriel<input type="email" name="Email" required maxlength="100" autocomplete="email"></label>
+        <label>Téléphone<input type="tel" name="Phone" required maxlength="20" placeholder="514-555-5555" autocomplete="tel"></label>
+        <button type="submit" class="btn">Réserver ma démo →</button>
+        <small>On vous écrit dans les 24 heures pour fixer le moment.</small>
       </form>
-    </div>
-    <div class="wl-success" id="wl-success">
-      <div class="wl-success-icon">✓</div>
-      <div class="wl-success-title">Place réservée !</div>
-      <div class="wl-success-sub">On vous contacte sous 24h. Bienvenue dans le futur du courtage.</div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════ MARQUEE ════ -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <div class="marquee-item"><div class="marquee-dot"></div>ABF complet & conforme AMF</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Signature Finox Sign & DocuSign</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>IA — 80% de l'admin automatisé</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Hub communication SMS · Email · Appels</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Pulse Vital — santé du client en temps réel</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Calculateur multi-compagnies QC & Canada</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>RingCentral téléphonie intégrée</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Calendrier intégré · Sync Google Calendar</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Google Workspace fourni</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Module REEE + subventions gouvernementales</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>ABF complet & conforme AMF</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Signature Finox Sign & DocuSign</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>IA — 80% de l'admin automatisé</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Hub communication SMS · Email · Appels</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Pulse Vital — santé du client en temps réel</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Calculateur multi-compagnies QC & Canada</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>RingCentral téléphonie intégrée</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Calendrier intégré · Sync Google Calendar</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Google Workspace fourni</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Module REEE + subventions gouvernementales</div>
-  </div>
-</div>
-<div class="marquee-wrap">
-  <div class="marquee-track reverse">
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Préavis remplacement auto-rempli & signé</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Envoi auto du préavis aux 2 assureurs</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Lettre explicative automatisée AMF</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Plan de décaissement automatisé dans l'ABF</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Module gestion corporations</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Timeline complète par client</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Opportunités futures automatisées</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Calculateur MG — propriété partagée</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Budget personnel + recommandations IA</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Assurance hypothécaire Desjardins vs marché</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Profil investisseur conforme AMF</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Documents sécurisés avec mot de passe</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Préavis remplacement auto-rempli & signé</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Envoi auto du préavis aux 2 assureurs</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Lettre explicative automatisée AMF</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Plan de décaissement automatisé dans l'ABF</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Module gestion corporations</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Timeline complète par client</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Opportunités futures automatisées</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Calculateur MG — propriété partagée</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Budget personnel + recommandations IA</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Assurance hypothécaire Desjardins vs marché</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Profil investisseur conforme AMF</div>
-    <div class="marquee-item"><div class="marquee-dot blue"></div>Documents sécurisés avec mot de passe</div>
-  </div>
-</div>
-
-<!-- ════════════════════════════ DASHBOARD SHOWCASE ════ -->
-<section class="showcase" id="showcase">
-  <div class="showcase-header">
-    <div class="sec-label rx">Plateforme</div>
-    <h2 class="sec-title rx">On voulait un CRM qui a de l'allure.<br><em>Alors on l'a bâti.</em></h2>
-    <p class="sec-sub rx">Pas un logiciel des années 2000 avec une interface de formulaire d'impôt. Un vrai tableau de bord moderne, construit par des conseillers qui savent exactement ce dont vous avez besoin au quotidien.</p>
-  </div>
-
-  <div class="db-frame-outer rx" id="db-frame-outer">
-    <div class="db-3d-wrap" id="db3d">
-      <!-- Chrome bar -->
-      <div class="chrome-bar">
-        <div class="chrome-dots">
-          <div class="chrome-dot" style="background:#FF5F57"></div>
-          <div class="chrome-dot" style="background:#FEBC2E"></div>
-          <div class="chrome-dot" style="background:#28C840"></div>
-        </div>
-        <div class="chrome-url">app.finox.ca/dashboard</div>
-        <div class="chrome-tabs">
-          <div class="chrome-tab">Google Workspace ✓</div>
-          <div class="chrome-tab" id="live-ts">—</div>
-        </div>
-      </div>
-      <!-- App -->
-      <div class="app-layout">
-        <!-- Sidebar -->
-        <div class="app-sidebar">
-          <div class="sidebar-logo">FINOX<div class="sidebar-live"></div></div>
-          <div class="sidebar-section">Principal</div>
-          <div class="sidebar-item active"><span class="sidebar-icon">⚡</span>Dashboard<span class="sidebar-badge">Live</span></div>
-          <div class="sidebar-item"><span class="sidebar-icon">👥</span>Clients<span class="sidebar-badge">147</span></div>
-          <div class="sidebar-item"><span class="sidebar-icon">🏢</span>Corporations</div>
-          <div class="sidebar-item"><span class="sidebar-icon">🎯</span>Pipeline</div>
-          <div class="sidebar-section">Analyse</div>
-          <div class="sidebar-item"><span class="sidebar-icon">📋</span>ABF & Besoins</div>
-          <div class="sidebar-item"><span class="sidebar-icon">📊</span>Outils & Calculs</div>
-          <div class="sidebar-item"><span class="sidebar-icon">📈</span>Opportunités</div>
-          <div class="sidebar-section">Actions</div>
-          <div class="sidebar-item"><span class="sidebar-icon">✍️</span>Signatures<span class="sidebar-badge" style="background:rgba(196,74,74,.12);color:var(--red)">3</span></div>
-          <div class="sidebar-item"><span class="sidebar-icon">📄</span>Documents</div>
-          <div class="sidebar-item"><span class="sidebar-icon">📅</span>Calendrier</div>
-          <div class="sidebar-section">Communication</div>
-          <div class="sidebar-item"><span class="sidebar-icon">📞</span>RingCentral<span class="sidebar-badge gn">2</span></div>
-          <div class="sidebar-item"><span class="sidebar-icon">✉️</span>Courriel<span class="sidebar-badge">8</span></div>
-          <div class="sidebar-item"><span class="sidebar-icon">💬</span>SMS</div>
-          <div class="sidebar-section">Admin</div>
-          <div class="sidebar-item"><span class="sidebar-icon">⚙️</span>Workflows</div>
-          <div class="sidebar-item"><span class="sidebar-icon">📉</span>Rapports</div>
-          <div class="sidebar-footer">
-            <div class="user-avatar">DL</div>
-            <div><div class="user-name">Dany Lévesque</div><div class="user-role">Directeur · FINOX</div></div>
-          </div>
-        </div>
-        <!-- Main -->
-        <div class="app-main">
-          <div class="main-topbar">
-            <div class="main-title">Tableau de bord — Vue directeur</div>
-            <div class="main-actions">
-              <div class="action-btn">Exporter</div>
-              <div class="action-btn">Workflows</div>
-              <div class="action-btn primary">+ Nouveau client</div>
-            </div>
-          </div>
-          <div class="dashboard-grid">
-            <!-- KPIs -->
-            <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-value gold">$84 240</div><div class="kpi-label">Primes ce mois</div><div class="kpi-change up">↑ +23.4%</div></div>
-            <div class="kpi-card"><div class="kpi-icon">💓</div><div class="kpi-value gn">82<span style="font-size:14px">/100</span></div><div class="kpi-label">Pulse Vital moyen</div><div class="kpi-change up">↑ +6 pts</div></div>
-            <div class="kpi-card"><div class="kpi-icon">✍️</div><div class="kpi-value bl">18</div><div class="kpi-label">Signatures en attente</div><div class="kpi-change dn">↓ -3 auj.</div></div>
-            <div class="kpi-card"><div class="kpi-icon">🤖</div><div class="kpi-value pu">34</div><div class="kpi-label">Actions IA complétées</div><div class="kpi-change up">↑ +12 auj.</div></div>
-            <!-- Chart -->
-            <div class="chart-card">
-              <div class="card-header">
-                <div class="card-title">Primes mensuelles — 20 conseillers</div>
-                <div class="tab-group"><div class="tab-pill active">6M</div><div class="tab-pill">1A</div><div class="tab-pill">2A</div></div>
-              </div>
-              <svg id="chart-svg" class="chart-svg" viewBox="0 0 400 80" preserveAspectRatio="none"></svg>
-            </div>
-            <!-- Pipeline -->
-            <div class="pipeline-card">
-              <div class="card-header"><div class="card-title">Pipeline assurances en cours</div></div>
-              <div class="pipeline-row"><div class="pipeline-label">Prospects</div><div class="pipeline-track"><div class="pipeline-bar" style="background:var(--blue);width:90%"></div></div><div class="pipeline-count">47</div></div>
-              <div class="pipeline-row"><div class="pipeline-label">Analyse ABF</div><div class="pipeline-track"><div class="pipeline-bar" style="background:var(--g);width:66%"></div></div><div class="pipeline-count">31</div></div>
-              <div class="pipeline-row"><div class="pipeline-label">Tarification</div><div class="pipeline-track"><div class="pipeline-bar" style="background:var(--purple);width:50%"></div></div><div class="pipeline-count">24</div></div>
-              <div class="pipeline-row"><div class="pipeline-label">Signature</div><div class="pipeline-track"><div class="pipeline-bar" style="background:#E08040;width:33%"></div></div><div class="pipeline-count">15</div></div>
-              <div class="pipeline-row"><div class="pipeline-label">En vigueur</div><div class="pipeline-track"><div class="pipeline-bar" style="background:var(--green);width:22%"></div></div><div class="pipeline-count">11</div></div>
-            </div>
-            <!-- Activity -->
-            <div class="activity-card">
-              <div class="card-header"><div class="card-title">Activité IA — temps réel</div><div class="live-badge">Live</div></div>
-              <div id="activity-feed"></div>
-            </div>
-            <!-- Clients -->
-            <div class="clients-card">
-              <div class="card-header"><div class="card-title">Clients récents — Pulse Vital</div></div>
-              <div class="client-row"><div class="client-avatar">MT</div><div class="client-info"><div class="client-name">Marie Tremblay</div><div class="client-meta">Vie entière · Laval</div><div class="client-pulse">💓 Pulse 94/100 — Excellent</div></div><div class="client-value">$412k</div><div class="client-badge badge-gn">Actif</div></div>
-              <div class="client-row"><div class="client-avatar">JB</div><div class="client-info"><div class="client-name">Jacques Bergeron</div><div class="client-meta">Invalidité + Corp · Montréal</div><div class="client-pulse" style="color:var(--amber)">💛 Pulse 75/100 — Stable</div></div><div class="client-value">$2.1M</div><div class="client-badge badge-or">En cours</div></div>
-              <div class="client-row"><div class="client-avatar">SR</div><div class="client-info"><div class="client-name">Sophie Roy</div><div class="client-meta">Hypothèque + REEE · Québec</div><div class="client-pulse" style="color:var(--blue)">🔵 Pulse 58/100 — À relancer</div></div><div class="client-value">$680k</div><div class="client-badge badge-bl">Prospect</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="form form-ok" id="demo-ok"><b>Merci!</b><p class="m-muted">On vous contacte dans les 24 heures pour fixer votre démo.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════ APP COMPARISON ══════════ -->
-<section class="compare-section" id="compare">
-  <!-- Header text — scrolls naturally before the sticky pins -->
-  <div class="compare-header-text" id="compare-header-text">
-    <div class="sec-label">Construit par des courtiers, pour des courtiers</div>
-    <h2 class="sec-title">On a vécu le même problème.<br><em>Alors on l'a réglé.</em></h2>
-    <p class="sec-sub">10 logiciels, 10 connexions, 10 mots de passe — et rien qui se parle entre eux. Alors on a tout reconstruit dans une seule plateforme, plus performante, plus simple, et on l'offre à tous les courtiers du Québec. Plus simple. Meilleur. En tout point.</p>
-  </div>
-
-  <div class="compare-scroll-outer">
-    <div class="compare-scroll-sticky">
-      <div class="compare-scroll-content">
-        <!-- Morph stage -->
-        <div class="compare-stage">
-          <div class="compare-card compare-old" id="compare-card-morph">
-            <div class="compare-card-header old" id="compare-card-hdr">
-              <span class="compare-card-title">Votre stack actuelle</span>
-              <span class="compare-card-badge old">10 outils + 2 coûts cachés</span>
-            </div>
-            <div class="compare-rows" id="compare-rows-wrap">
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/equisoft.com" alt="Équisoft" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">É</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Équisoft</span><span class="compare-role">CRM & dossiers clients</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/lifeguide.ca" alt="LifeGuide" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">L</span>
-                  <div class="compare-name-wrap"><span class="compare-name">LifeGuide</span><span class="compare-role">Comparateur assurance</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/calendly.com" alt="Calendly" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">C</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Calendly</span><span class="compare-role">Prise de rendez-vous</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/google.com" alt="Google Workspace" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">G</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Google Workspace</span><span class="compare-role">Courriel & agenda</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/ringcentral.com" alt="RingCentral" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">R</span>
-                  <div class="compare-name-wrap"><span class="compare-name">RingCentral</span><span class="compare-role">Téléphonie VoIP</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/ringcentral.com" alt="RingCentral SMS" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">R</span>
-                  <div class="compare-name-wrap"><span class="compare-name">RingCentral SMS</span><span class="compare-role">Messagerie texte</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/planvie.ca" alt="Plan Vie" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">P</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Plan Vie</span><span class="compare-role">ABF & conformité AMF</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/claude.ai" alt="Claude" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">C</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Claude</span><span class="compare-role">Intelligence artificielle</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/fireflies.ai" alt="Fireflies" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">F</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Fireflies</span><span class="compare-role">Transcription de rencontres</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <img src="https://logo.clearbit.com/wisestamp.com" alt="WiseStamp" class="compare-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                  <span class="compare-logo-fallback" style="display:none">W</span>
-                  <div class="compare-name-wrap"><span class="compare-name">WiseStamp</span><span class="compare-role">Signature courriel</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <span class="compare-logo-fallback">👩‍💼</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Adjointe administrative</span><span class="compare-role">Saisie, suivis, relances manuelles</span></div>
-                </div>
-              </div>
-              <div class="compare-row">
-                <div class="compare-app">
-                  <span class="compare-logo-fallback">⏱</span>
-                  <div class="compare-name-wrap"><span class="compare-name">Temps du conseiller</span><span class="compare-role">~10 h/sem de tâches administratives</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="compare-total old" id="compare-total-bar">
-              <span class="compare-total-txt">Résultat : 10 outils qui ne se parlent pas</span>
-            </div>
-          </div>
-
-          <!-- Circle drawing + sparkle trail (hidden initially) -->
-          <div class="compare-circle-wrap" id="compare-circle-wrap">
-            <svg class="compare-circle-svg" viewBox="0 0 340 340">
-              <defs>
-                <linearGradient id="sparkStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFF0B0"/>
-                  <stop offset="40%" stop-color="#F0D070"/>
-                  <stop offset="100%" stop-color="#C4A24A"/>
-                </linearGradient>
-                <filter id="sparkGlow">
-                  <feGaussianBlur stdDeviation="4" result="blur"/>
-                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-              <circle class="compare-circle-bg" cx="170" cy="170" r="155" fill="none" stroke="rgba(196,162,74,0.06)" stroke-width="1.5"/>
-              <circle id="compare-circle-path" cx="170" cy="170" r="155"
-                      fill="none" stroke="url(#sparkStroke)" stroke-width="2.5"
-                      stroke-dasharray="974" stroke-dashoffset="974"
-                      transform="rotate(-90 170 170)"
-                      filter="url(#sparkGlow)" stroke-linecap="round"/>
-            </svg>
-            <div class="compare-spark-head" id="compare-spark-head"></div>
-            <div class="compare-finox-inner" id="compare-finox-inner">
-              <div class="finox-brand-glow"></div>
-              <span class="finox-brand-logo">FINOX<span class="finox-brand-accent">.</span>OS</span>
-            </div>
-          </div>
-
-          <!-- Pricing (below circle, fades in last) -->
-          <div class="compare-finox-pricing-wrap" id="compare-finox-pricing-wrap">
-            <span class="finox-brand-savings soon">Bientôt disponible — Accès anticipé</span>
-            <span class="finox-brand-sub">Tout inclus. Une seule plateforme. Zéro perte de temps.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════ PULSE VITAL ═════ -->
-<section class="pulse-section" id="pulse">
-  <div style="max-width:1300px;margin:0 auto;text-align:center">
-    <div class="sec-label rx">Innovation exclusive FINOX</div>
-    <h2 class="sec-title green rx">On perdait des clients <em>sans s'en rendre compte.</em><br>Plus jamais.</h2>
-    <p class="sec-sub rx">Avant, on découvrait qu'un client était parti quand il était trop tard. Maintenant, chaque contact a un score de santé en temps réel, un historique complet et la prochaine action à faire — pour ne jamais laisser personne tomber entre les craques.</p>
-  </div>
-  <div class="pulse-layout">
-    <div class="rxl">
-      <div class="pulse-card" id="pulse-card"></div>
-    </div>
-    <div class="rxr" style="padding-top:20px">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.2vw,62px);font-weight:300;line-height:1.04;margin-bottom:22px">Chaque contact, <em style="font-style:italic;color:var(--green)">un portrait complet</em></h2>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:20px">On en avait assez de chercher dans 3 logiciels différents pour savoir où en était un client. Le Pulse Vital regroupe tout dans une seule fiche — infos clés, communications, produits en vigueur, pipeline, prochaines étapes et score de santé. En un coup d'œil, vous savez exactement quoi faire.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:22px">Un prospect, c'est pas pareil qu'un client actif ou une corpo. Le Pulse s'adapte automatiquement — ses propres critères, son propre parcours, ses propres actions suggérées.</p>
-      <div class="tag-row">
-        <span class="pill-tag">Score 0–100 en temps réel</span>
-        <span class="pill-tag gold">Centre de gestion par contact</span>
-        <span class="pill-tag">Prochaine étape suggérée</span>
-        <span class="pill-tag">Alertes risque de churn</span>
-        <span class="pill-tag blue">Prospect · Client · Corpo</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Pipeline de conversion — gestion A à Z ── -->
-  <div class="pulse-pipeline-section">
-    <div class="pulse-pipeline-header">
-      <h3 class="pulse-pipeline-title">Du premier contact à la vente.<br><em>Chaque étape est tracée.</em></h3>
-      <p class="pulse-pipeline-sub">On a testé, rodé et optimisé ce pipeline avec notre propre équipe de courtiers. Chaque statut existe pour une raison — maximiser le volume de closing et éliminer les leads qui tombent entre les craques.</p>
-    </div>
-
-    <!-- Pipeline funnel -->
-    <div class="pulse-funnel">
-      <div class="pulse-funnel-step">
-        <div class="pulse-funnel-icon">📥</div>
-        <div class="pulse-funnel-label">Contact</div>
-        <div class="pulse-funnel-desc">Nouveau lead entrant</div>
-      </div>
-      <div class="pulse-funnel-arrow">→</div>
-      <div class="pulse-funnel-step">
-        <div class="pulse-funnel-icon">📞</div>
-        <div class="pulse-funnel-label">Suivi</div>
-        <div class="pulse-funnel-desc">Prise de contact & relances</div>
-      </div>
-      <div class="pulse-funnel-arrow">→</div>
-      <div class="pulse-funnel-step">
-        <div class="pulse-funnel-icon">🤝</div>
-        <div class="pulse-funnel-label">Rencontre</div>
-        <div class="pulse-funnel-desc">Appel ou rencontre planifiée</div>
-      </div>
-      <div class="pulse-funnel-arrow">→</div>
-      <div class="pulse-funnel-step">
-        <div class="pulse-funnel-icon">📋</div>
-        <div class="pulse-funnel-label">ABF</div>
-        <div class="pulse-funnel-desc">Analyse des besoins complétée</div>
-      </div>
-      <div class="pulse-funnel-arrow">→</div>
-      <div class="pulse-funnel-step accent">
-        <div class="pulse-funnel-icon">✅</div>
-        <div class="pulse-funnel-label">Vente</div>
-        <div class="pulse-funnel-desc">Deal fermé, client acquis</div>
-      </div>
-    </div>
-
-    <!-- Statuts de leads — interface CRM exacte -->
-    <div class="pulse-pipeline-layout">
-      <div class="pulse-statuts-card">
-        <div class="pulse-statuts-header">
-          <span class="pulse-statuts-title">Statuts de leads</span>
-          <span class="pulse-statuts-badge">Optimisés sur le terrain</span>
-        </div>
-        <div class="pulse-statuts-list">
-          <div class="ps-item"><span class="ps-dot" style="background:#3b82f6"></span>Nouveau Lead</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#f59e0b"></span>Lead Non Rejoint</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#8b5cf6"></span>À Rappeler</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#06b6d4"></span>Lead Analyse le tout</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#f97316"></span>Replanifier rencontre</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#ef4444"></span>No Show</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#10b981"></span>Rencontre Booker</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#c4a24a"></span>ABF</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#10b981;box-shadow:0 0 8px rgba(16,185,129,.5)"></span>Vente</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#6b7280"></span>Mauvais numéro</div>
-          <div class="ps-item"><span class="ps-dot" style="background:#374151"></span>Lead mort</div>
-        </div>
-      </div>
-      <div class="pulse-pipeline-text">
-        <h4 class="pulse-pipeline-text-title">Prouvé par notre équipe.<br>Optimisé dans le CRM.</h4>
-        <p class="pulse-pipeline-text-desc">C'est pas un pipeline générique sorti d'un template Salesforce. C'est <strong>le nôtre</strong> — testé avec de vrais courtiers, sur de vrais leads, avec de vrais résultats. Chaque statut existe parce qu'il améliore le taux de conversion.</p>
-        <p class="pulse-pipeline-text-desc">11 statuts. Pas un de plus, pas un de moins. Du nouveau lead jusqu'à la vente — ou le lead mort. Le CRM sait exactement où est chaque prospect, depuis combien de temps, et ce qui devrait arriver ensuite.</p>
-        <div class="tag-row">
-          <span class="pill-tag">11 statuts éprouvés</span>
-          <span class="pill-tag gold">Pipeline testé sur le terrain</span>
-          <span class="pill-tag">Suivi automatisé</span>
-          <span class="pill-tag gold">Relances intelligentes</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════ ABF ════ -->
-<section class="abf-section" id="abf">
-  <div class="abf-header">
-    <div class="sec-label rx">ABF & Conformité AMF</div>
-    <h2 class="sec-title rx">On remplissait des ABF à la main.<br><em>Pendant des heures.</em> C'est fini.</h2>
-    <p class="sec-sub rx">On oubliait la lettre explicative une fois sur deux. On courait après les signatures. On perdait 45 minutes par dossier. Alors on a tout automatisé — conformité AMF de A à Z, signatures en 30 secondes, données synchronisées entre tous les modules. Et maintenant, l'ABF inclut un <strong>plan de décaissement automatisé</strong> — bâti avec les mêmes infos que vous avez déjà saisies. Fini de répéter 40 fois la même donnée.</p>
-  </div>
-
-  <div class="abf-carousel rx" id="abf-carousel"></div>
-
-  <!-- Comment l'ABF est construit -->
-  <div class="abf-steps" style="max-width:1300px;margin:90px auto 0">
-    <div style="text-align:center">
-      <div class="sec-label rx">Comment l'ABF est construit</div>
-      <h3 class="sec-title rx" style="font-size:clamp(30px,4vw,54px)">Une seule saisie.<br><em>Dix étapes guidées.</em></h3>
-      <p class="sec-sub rx">Chaque étape alimente la suivante : une donnée entrée une fois se propage dans les besoins, le budget, l'impôt au décès et les opportunités. À la fin, il ne reste qu'à signer.</p>
-    </div>
-    <div class="opps-grid" style="margin-top:50px">
-      <div class="opp-card rx"><div class="opp-icon">👤</div><div class="opp-name">Contact &amp; famille</div><div class="opp-desc">Identité, date de naissance, sexe, statut fumeur, état civil et enfants à charge. Le conjoint a sa propre fiche, avec ses propres contrats.</div><span class="opp-tag">Étape 1 · Fiche client</span></div>
-      <div class="opp-card rx"><div class="opp-icon">🏠</div><div class="opp-name">Adresse &amp; engagements</div><div class="opp-desc">Recherche d'adresse Google Maps, puis hypothèque, loyer, assurance auto et habitation. Les échéances alimentent les opportunités futures.</div><span class="opp-tag">Étape 2 · Google Maps</span></div>
-      <div class="opp-card rx"><div class="opp-icon">💼</div><div class="opp-name">Emploi &amp; revenus</div><div class="opp-desc">Type d'emploi, âge prévu de retraite, et salaire brut converti automatiquement en revenu net pour tous les calculs qui suivent.</div><span class="opp-tag">Étape 3 · Brut → net</span></div>
-      <div class="opp-card rx"><div class="opp-icon">💰</div><div class="opp-name">Actifs &amp; passifs</div><div class="opp-desc">Actifs actuels, passifs, propriétaire et taux marginal. Vous planifiez aussi les comptes à ouvrir, avec une date cible et l'objectif du compte.</div><span class="opp-tag">Étape 4 · Bilan</span></div>
-      <div class="opp-card rx"><div class="opp-icon">🛡️</div><div class="opp-name">Assurances en vigueur</div><div class="opp-desc">Chaque police avec l'assuré, la compagnie et le montant. Une police peut être exclue du calcul des besoins d'un simple clic.</div><span class="opp-tag">Étape 5 · Polices</span></div>
-      <div class="opp-card rx"><div class="opp-icon">🎯</div><div class="opp-name">Objectifs &amp; opportunités</div><div class="opp-desc">Les objectifs du client deviennent des opportunités avec un titre, une date cible et une prochaine action. Rien ne se perd.</div><span class="opp-tag">Étape 6 · Prochaine action</span></div>
-      <div class="opp-card rx"><div class="opp-icon">📈</div><div class="opp-name">Retraite</div><div class="opp-desc">Projection des actifs, revenus à la retraite et impact fiscal, selon l'inflation, la croissance salariale, l'espérance de vie et les droits REER.</div><span class="opp-tag">Étape 7 · Projection</span></div>
-      <div class="opp-card rx"><div class="opp-icon">🎓</div><div class="opp-name">Projets d'épargne</div><div class="opp-desc">Chaque projet avec son propriétaire, son compte, son montant visé, son épargne mensuelle, son montant initial et son rendement.</div><span class="opp-tag">Étape 8 · Objectifs chiffrés</span></div>
-      <div class="opp-card rx"><div class="opp-icon">🧮</div><div class="opp-name">Besoins d'assurance</div><div class="opp-desc">Vie (revenu à remplacer, rentes au conjoint et aux enfants, funérailles, héritage), invalidité (revenu à protéger, assurance prêt) et maladie grave en trois plans.</div><span class="opp-tag">Étape 9 · Vie · Invalidité · MG</span></div>
-      <div class="opp-card rx"><div class="opp-icon">⚖️</div><div class="opp-name">Impôts au décès</div><div class="opp-desc">Gain en capital et impôts au décès calculés avec les données déjà saisies, puis intégrés directement aux besoins en assurance vie.</div><span class="opp-tag">Étape 10 · Intégré aux besoins</span></div>
-      <div class="opp-card rx"><div class="opp-icon">🏢</div><div class="opp-name">ABF corporatif</div><div class="opp-desc">Profil et société, personnes clés, finances, actionnaires et convention, objectifs, assurances, collectif, fiducie, invalidité solo et analyses.</div><span class="opp-tag">Version entreprise</span></div>
-      <div class="opp-card rx"><div class="opp-icon">✍️</div><div class="opp-name">Export, conformité &amp; signature</div><div class="opp-desc">Recommandations générées, lettre explicative et préavis prêts, puis envoi en signature électronique. Le dossier est conforme du début à la fin.</div><span class="opp-tag">Signature en 30 sec</span></div>
-    </div>
-  </div>
-
-  <!-- Preavis de remplacement — Section principale -->
-  <div class="preavis-layout" style="margin-top:80px">
-    <div class="rxl">
-      <div class="sec-label" style="justify-content:flex-start">Conformité AMF automatisée</div>
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,58px);font-weight:300;line-height:1.05;margin-bottom:22px">Le préavis de remplacement? <em style="font-style:italic;color:var(--g)">30 secondes.</em> C'est réglé.</h3>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:18px">On en avait assez de remplir les mêmes champs à la main à chaque dossier. Maintenant, le préavis est <strong>automatiquement rempli</strong> — noms, polices, montants, raisons du remplacement. La transcription de la rencontre y est intégrée, et le tout part pour <strong>signature électronique</strong> en quelques secondes.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:18px">La lettre explicative — le document que <strong style="color:var(--cr)">tout le monde oublie</strong> mais que l'AMF attend dans chaque dossier — elle est générée et envoyée pour signature automatiquement. Plus jamais de dossier non conforme.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:18px">Et une fois signé? Le préavis est <strong>envoyé automatiquement aux deux assureurs</strong> — l'ancien et le nouveau. Plus besoin de chercher « c'est quoi le courriel de conformité de Beneva, déjà? ». FINOX connaît <strong style="color:var(--g)">toutes les adresses de toutes les compagnies</strong>. Vous signez, on s'occupe du reste.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:26px">Ce qui prenait <strong>45 minutes par dossier</strong> se fait maintenant en quelques clics. Vous vous concentrez sur le client. La paperasse, c'est réglé.</p>
-      <div class="tag-row">
-        <span class="pill-tag gold">Préavis auto-rempli</span>
-        <span class="pill-tag gold">Signature en 30 sec</span>
-        <span class="pill-tag">AMF 100% conforme</span>
-        <span class="pill-tag gold">Transcript intégré</span>
-        <span class="pill-tag">Lettre explicative auto</span>
-        <span class="pill-tag gold">Envoi auto aux 2 assureurs</span>
-      </div>
-    </div>
-    <div class="rxr">
-      <div class="preavis-form-wrap">
-        <div class="preavis-form" id="preavis-form">
-
-          <!-- N° du préavis -->
-          <div class="pf-num">N° du préavis : <span id="pf-num-val"></span></div>
-
-          <!-- PARTIE 1 header -->
-          <div class="pf-partie-header">PARTIE 1 – Renseignements généraux (suite)</div>
-
-          <!-- Contrats remplacés -->
-          <table class="pf-table">
-            <tr>
-              <td class="pf-lbl-tall" rowspan="3"><strong>Contrats remplacés</strong><br><span class="pf-sub">Indiquez tous les contrats d'assurance remplacés par le contrat proposé</span></td>
-              <td class="pf-col-header">N° de police</td>
-              <td class="pf-col-header">Date d'entrée en vigueur</td>
-            </tr>
-            <tr>
-              <td class="pf-val" id="pf-police1"></td>
-              <td class="pf-val"><span id="pf-date-vigueur1"></span><div class="pf-date-hint">Jour&nbsp;&nbsp;&nbsp;Mois&nbsp;&nbsp;&nbsp;Année</div></td>
-            </tr>
-            <tr>
-              <td class="pf-val" id="pf-police2"></td>
-              <td class="pf-val"><span id="pf-date-vigueur2"></span><div class="pf-date-hint">Jour&nbsp;&nbsp;&nbsp;Mois&nbsp;&nbsp;&nbsp;Année</div></td>
-            </tr>
-          </table>
-
-          <!-- Contrat d'assurance — header row -->
-          <table class="pf-table pf-mt">
-            <tr class="pf-subheader">
-              <td class="pf-col-label">Contrat d'assurance</td>
-              <td class="pf-col-mid">Actuel</td>
-              <td class="pf-col-mid">Proposé</td>
-            </tr>
-            <!-- Nom de l'assureur -->
-            <tr>
-              <td class="pf-row-label"><strong>Nom de l'assureur</strong></td>
-              <td class="pf-val" id="pf-assureur-actuel"></td>
-              <td class="pf-val" id="pf-assureur-propose"></td>
-            </tr>
-            <!-- Nature de l'assurance -->
-            <tr>
-              <td class="pf-row-label"><strong>Nature de l'assurance</strong><br><span class="pf-sub">Assurance vie, maladie grave, invalidité, etc. (précisez le type : temporaire, permanente, vie universelle, etc.)</span><br><span class="pf-sub">Si conjointe, payable au :</span></td>
-              <td class="pf-val"><span id="pf-nature-actuel"></span><div class="pf-deces-row"><span class="pf-sub">1<sup>er</sup>&nbsp;<span class="pf-checkbox"></span>&nbsp;&nbsp;2<sup>e</sup>&nbsp;<span class="pf-checkbox"></span>&nbsp;décès</span></div></td>
-              <td class="pf-val"><span id="pf-nature-propose"></span><div class="pf-deces-row"><span class="pf-sub">1<sup>er</sup>&nbsp;<span class="pf-checkbox"></span>&nbsp;&nbsp;2<sup>e</sup>&nbsp;<span class="pf-checkbox"></span>&nbsp;décès</span></div></td>
-            </tr>
-            <!-- Date d'entrée en vigueur -->
-            <tr>
-              <td class="pf-row-label"><strong>Date d'entrée en vigueur</strong></td>
-              <td class="pf-val"><span id="pf-date-actuel"></span><div class="pf-date-hint">Jour&nbsp;&nbsp;&nbsp;Mois&nbsp;&nbsp;&nbsp;Année</div></td>
-              <td class="pf-val" id="pf-date-propose"></td>
-            </tr>
-            <!-- Spacer row -->
-            <tr class="pf-spacer-row">
-              <td></td><td></td><td></td>
-            </tr>
-            <!-- Montant de prestation -->
-            <tr>
-              <td class="pf-row-label"><strong>Montant de prestation</strong><br><span class="pf-sub">Montant versé au moment de la réalisation du risque couvert</span><br><span class="pf-sub">• Énumérez le ou les montants.</span></td>
-              <td class="pf-val" id="pf-prestation-actuel"></td>
-              <td class="pf-val" id="pf-prestation-propose"></td>
-            </tr>
-            <!-- Montant de la prime annuelle -->
-            <tr>
-              <td class="pf-row-label"><strong>Montant de la prime annuelle</strong></td>
-              <td class="pf-val" id="pf-prime-actuel"></td>
-              <td class="pf-val" id="pf-prime-propose"></td>
-            </tr>
-            <!-- Période d'indemnisation / Délai de carence -->
-            <tr>
-              <td class="pf-row-label"><strong>Période d'indemnisation / Délai de carence</strong></td>
-              <td class="pf-val"></td>
-              <td class="pf-val"></td>
-            </tr>
-          </table>
-
-          <!-- Commentaires -->
-          <table class="pf-table pf-mt">
-            <tr>
-              <td class="pf-row-label pf-comment-label">
-                <strong>Commentaires</strong><br>
-                <span class="pf-sub">Cette section permet de compléter les renseignements inscrits précédemment. Indiquez notamment si les montants de prestations et de primes indiqués ci-dessus sont fixes, garantis ou non, les primes payables dans 10 ans, à un âge précis, etc.</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="pf-comment-cell" id="pf-comment"></td>
-            </tr>
-          </table>
-
-          <!-- CURSOR -->
-          <div class="pf-cursor" id="pf-cursor"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ════════════════════════════════════════════ IA ════ -->
-<section class="ai-section" id="ai">
-  <div style="text-align:center;max-width:1300px;margin:0 auto">
-    <div class="sec-label rx">Intelligence Artificielle</div>
-    <h2 class="sec-title purple rx">On passait nos journées à faire de l'admin.<br><em>L'IA s'en occupe</em> maintenant.</h2>
-    <p class="sec-sub rx">L'IA FINOX est branchée sur tout — dossiers clients, emails, Agenz, calendrier. Elle lit vos emails, met à jour les dossiers, crée des tâches et vous alerte quand ça compte vraiment. Le travail répétitif? C'est plus votre problème.</p>
-  </div>
-  <div class="ai-layout">
-    <div class="rxl">
-      <div class="ai-chat-box">
-        <div class="ai-chat-top">
-          <div class="ai-bot-av">🤖</div>
-          <div><div class="ai-bot-name">FINOX IA Assistant</div><div class="ai-bot-stat">Connecté · 147 dossiers · RingCentral · Gmail · Agenz</div></div>
-        </div>
-        <div class="ai-messages">
-          <div class="ai-msg is-ai"><div class="ai-msg-avatar">🤖</div><div class="ai-bubble"><strong>IA — Mise à jour automatique</strong>J'ai reçu un email d'Agenz concernant Jacques Bergeron. Sa police #MT-4821 a été approuvée standard. J'ai mis à jour son dossier, changé le statut pipeline de "Tarification" à "En vigueur" et créé un rappel de suivi dans 3 mois.</div></div>
-          <div class="ai-msg is-user"><div class="ai-msg-avatar">DL</div><div class="ai-bubble">Parfait. Envoie-lui un message de félicitations et prépare le prochain rendez-vous dans 6 mois.</div></div>
-          <div class="ai-msg is-ai"><div class="ai-msg-avatar">🤖</div><div class="ai-bubble"><strong>IA — 4 actions complétées</strong>✓ SMS envoyé via RingCentral<br>✓ Rendez-vous créé — 21 août 2025, 10h00<br>✓ Opportunité future ajoutée — Renouvellement hypothécaire mars 2027<br>✓ Pulse Vital mis à jour — 75 → 84 (+9 pts)</div></div>
-          <div class="ai-msg is-ai"><div class="ai-msg-avatar">🤖</div><div class="ai-bubble"><strong>IA — Analyse proactive</strong>Sophie Roy n'a pas été contactée depuis 18 jours. Son Pulse Vital est passé de 72 à 58. Je suggère un appel cette semaine — elle a une hypothèque à renouveler en mars.<div class="ai-typing-dots"><span></span><span></span><span></span></div></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="rxr">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.2vw,62px);font-weight:300;line-height:1.04;margin-bottom:22px">Vous avez peut-être plus besoin d'<em style="font-style:italic;color:var(--purple)">une IA</em> que d'une adjointe</h2>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:18px">L'IA connaît tout de vos clients — étape de tarification, notes au dossier, rencontres à venir, communications précédentes. Elle lit vos emails, met à jour les dossiers automatiquement et génère des réponses contextuelles. Vous n'avez même pas besoin de lui demander.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:24px">Elle crée automatiquement 20% des tâches critiques et s'occupe du 80% administratif restant — sans jamais vous distraire avec des notifications inutiles. On l'a bâtie pour qu'elle travaille en silence, comme la meilleure adjointe que vous avez jamais eue.</p>
-      <div class="ai-bullets">
-        <div class="ai-bullet"><div class="ai-bullet-icon">📧</div><div class="ai-bullet-text"><h4>Lecture & traitement des emails</h4><p>Connectée à Gmail, l'IA lit les emails d'Agenz et des compagnies d'assurance et met à jour les dossiers automatiquement — approbations, refus, modifications de polices.</p></div></div>
-        <div class="ai-bullet"><div class="ai-bullet-icon">🎯</div><div class="ai-bullet-text"><h4>Création automatique de tâches</h4><p>L'IA crée automatiquement 20% des tâches critiques et notifie le conseiller, en s'occupant du 80% administratif restant — sans jamais vous distraire.</p></div></div>
-        <div class="ai-bullet"><div class="ai-bullet-icon">💬</div><div class="ai-bullet-text"><h4>Réponses intelligentes contextuelles</h4><p>Génère des réponses automatiques au client basées sur tout le dossier — étape de tarification, notes, rencontres à venir, communications précédentes.</p></div></div>
-        <div class="ai-bullet"><div class="ai-bullet-icon">📊</div><div class="ai-bullet-text"><h4>Analyse proactive du portefeuille</h4><p>Surveille en continu les Pulse Vital, les opportunités futures, les renouvellements et alerte le conseiller sur les clients qui nécessitent une attention immédiate.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════ COMMUNICATION HUB ═════ -->
-<section class="comm-section" id="comm">
-  <div style="max-width:1300px;margin:0 auto;text-align:center">
-    <div class="sec-label rx">Hub de communication</div>
-    <h2 class="sec-title blue rx">On jonglait entre 4 apps <em>pour parler à nos clients.</em><br>C'est terminé.</h2>
-    <p class="sec-sub rx">SMS dans une app, emails dans une autre, appels ailleurs, calendrier dans un quatrième. On en avait assez. Maintenant c'est un seul hub — RingCentral pour la téléphonie et les SMS, Google Workspace pour les emails, calendrier synchronisé — le tout intégré au dossier de chaque client.</p>
-  </div>
-  <div class="comm-layout">
-    <div class="comm-features rxl">
-      <div class="comm-feat"><div class="comm-feat-icon">📞</div><div class="comm-feat-text"><h4>Téléphonie RingCentral intégrée</h4><p>Appelez depuis la fiche client en un clic. Enregistrements automatiques, transcriptions IA et notes liées instantanément au dossier. Historique complet de tous les appels avec durée et résumé.</p></div></div>
-      <div class="comm-feat"><div class="comm-feat-icon">💬</div><div class="comm-feat-text"><h4>SMS bidirectionnel depuis le dossier</h4><p>Envoyez et recevez des SMS directement depuis la fiche client via RingCentral. Séquences SMS automatisées pour les suivis J+1, J+3, J+7. Toutes les conversations centralisées.</p></div></div>
-      <div class="comm-feat"><div class="comm-feat-icon">✉️</div><div class="comm-feat-text"><h4>Google Workspace · Gmail intégré</h4><p>Suite Google Workspace fournie avec le CRM. Gmail synchronisé avec le dossier client — chaque email est automatiquement lié au bon contact. L'IA traite les emails entrants et met à jour les dossiers.</p></div></div>
-      <div class="comm-feat"><div class="comm-feat-icon">📅</div><div class="comm-feat-text"><h4>Calendrier intégré — Sync Google Calendar</h4><p>Calendrier maison personnalisable selon le type de rencontre, synchronisé en temps réel avec Google Calendar. Le client choisit son créneau, tout se synchronise automatiquement dans votre agenda.</p></div></div>
-      <div class="comm-feat"><div class="comm-feat-icon">🔔</div><div class="comm-feat-text"><h4>Workflows personnalisés sans code</h4><p>Créez des séquences automatisées pour tout — rappels avant rencontre, emails d'anniversaire, suivis de renouvellement, relances de prospects, séquences post-vente. En quelques clics.</p></div></div>
-    </div>
-    <div class="rxr">
-      <div class="comm-inbox-box">
-        <div class="comm-tabs-row">
-          <div class="comm-tab active">📧 Gmail</div>
-          <div class="comm-tab">💬 SMS</div>
-          <div class="comm-tab">📞 Appels</div>
-        </div>
-        <div class="inbox-list">
-          <div class="inbox-item unread"><div class="inbox-avatar">AG</div><div class="inbox-info"><div class="inbox-from">Agenz — Compagnie A <span>maintenant</span></div><div class="inbox-preview">Police #MT-4821 — Approuvée standard · Émission prévue 25 fév 2025</div><span class="inbox-badge ibadge-gn">✓ IA mis à jour dossier JB automatiquement</span></div></div>
-          <div class="inbox-item"><div class="inbox-avatar">MT</div><div class="inbox-info"><div class="inbox-from">Marie Tremblay <span>14:22</span></div><div class="inbox-preview">Bonjour, j'aimerais avoir plus d'information sur la maladie grave pour mon conjoint aussi</div><span class="inbox-badge ibadge-bl">IA — Réponse préparée · En attente approbation</span></div></div>
-          <div class="inbox-item"><div class="inbox-avatar">SR</div><div class="inbox-info"><div class="inbox-from">Sophie Roy <span>hier</span></div><div class="inbox-preview">Mon hypothèque arrive à terme en mars, j'aimerais qu'on se rencontre</div><span class="inbox-badge ibadge-or">IA — Opportunité créée · Renouvellement mars 2025</span></div></div>
-          <div class="inbox-item"><div class="inbox-avatar">PG</div><div class="inbox-info"><div class="inbox-from">Pierre Gagné <span>lundi</span></div><div class="inbox-preview">Suite à notre rencontre, je confirme que je veux procéder avec le plan 2</div><span class="inbox-badge ibadge-gn">✓ ABF complété · Prêt pour soumission</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Showcase Planification Rencontre ── -->
-  <div class="sched-showcase-wrap">
-    <div class="sched-showcase-text">
-      <h3 class="sched-showcase-title">Planifier une rencontre?<br><em>5 clics. C'est tout.</em></h3>
-      <p class="sched-showcase-desc">On voulait un calendrier qui ne ressemble pas à un formulaire de gouvernement. Sélectionnez la date, l'heure, le type de rencontre — et le client reçoit automatiquement son invitation par email. Synchronisé avec Google Calendar en temps réel.</p>
-      <div class="sched-steps-list">
-        <div class="sched-step-item" data-step="0"><span class="sched-step-num">1</span><span>Cliquer sur l'icône calendrier</span></div>
-        <div class="sched-step-item" data-step="1"><span class="sched-step-num">2</span><span>Sélectionner la journée</span></div>
-        <div class="sched-step-item" data-step="2"><span class="sched-step-num">3</span><span>Choisir l'heure</span></div>
-        <div class="sched-step-item" data-step="3"><span class="sched-step-num">4</span><span>Sélectionner le type de rencontre</span></div>
-        <div class="sched-step-item" data-step="4"><span class="sched-step-num">5</span><span>Confirmer — email envoyé automatiquement</span></div>
-      </div>
-      <div class="tag-row" style="margin-top:24px">
-        <span class="pill-tag blue">Sync Google Calendar</span>
-        <span class="pill-tag gold">Email auto au client</span>
-        <span class="pill-tag blue">SMS rappel auto</span>
-        <span class="pill-tag">Google Meet intégré</span>
-      </div>
-    </div>
-    <div class="sched-showcase-demo">
-      <div class="sched-phone" id="sched-phone">
-
-        <!-- Google Calendar interface — unified view -->
-        <div class="gcal-interface">
-          <!-- Top bar -->
-          <div class="gcal-topbar">
-            <span class="gcal-topbar-title">📅 Planifier une rencontre</span>
-            <span class="gcal-topbar-client">Jacques Bergeron</span>
-          </div>
-
-          <!-- Main split: calendar + time slots -->
-          <div class="gcal-body">
-            <!-- Left: Calendar grid -->
-            <div class="gcal-left">
-              <div class="gcal-month-nav">
-                <span class="gcal-arrow">‹</span>
-                <span class="gcal-month-name">Mars 2026</span>
-                <span class="gcal-arrow">›</span>
-              </div>
-              <div class="gcal-days-grid">
-                <span class="gcal-dh">D</span><span class="gcal-dh">L</span><span class="gcal-dh">M</span><span class="gcal-dh">M</span><span class="gcal-dh">J</span><span class="gcal-dh">V</span><span class="gcal-dh">S</span>
-                <span class="gcal-d e"></span><span class="gcal-d e"></span><span class="gcal-d e"></span><span class="gcal-d e"></span><span class="gcal-d e"></span><span class="gcal-d e"></span><span class="gcal-d">1</span>
-                <span class="gcal-d">2</span><span class="gcal-d">3</span><span class="gcal-d">4</span><span class="gcal-d">5</span><span class="gcal-d">6</span><span class="gcal-d">7</span><span class="gcal-d">8</span>
-                <span class="gcal-d">9</span><span class="gcal-d target" id="gcal-day-10">10</span><span class="gcal-d">11</span><span class="gcal-d">12</span><span class="gcal-d">13</span><span class="gcal-d">14</span><span class="gcal-d">15</span>
-                <span class="gcal-d">16</span><span class="gcal-d">17</span><span class="gcal-d">18</span><span class="gcal-d">19</span><span class="gcal-d">20</span><span class="gcal-d">21</span><span class="gcal-d">22</span>
-                <span class="gcal-d">23</span><span class="gcal-d">24</span><span class="gcal-d">25</span><span class="gcal-d">26</span><span class="gcal-d">27</span><span class="gcal-d">28</span><span class="gcal-d">29</span>
-                <span class="gcal-d">30</span><span class="gcal-d">31</span>
-              </div>
-              <div class="gcal-selected-date" id="gcal-selected-label"></div>
-            </div>
-
-            <!-- Right: Time slots -->
-            <div class="gcal-right">
-              <div class="gcal-right-head">Mardi 10 mars</div>
-              <div class="gcal-slots" id="gcal-slots">
-                <div class="gcal-slot"><span class="gcal-slot-time">09:00</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">09:30</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">10:00</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">10:30</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">11:00</span><span class="gcal-slot-bar busy"></span><span class="gcal-slot-tag busy">Occupé</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">11:30</span><span class="gcal-slot-bar busy"></span><span class="gcal-slot-tag busy">Occupé</span></div>
-                <div class="gcal-slot target" id="gcal-slot-12"><span class="gcal-slot-time">12:00</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">13:00</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">14:00</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-                <div class="gcal-slot"><span class="gcal-slot-time">14:30</span><span class="gcal-slot-bar dispo"></span><span class="gcal-slot-tag dispo">Dispo</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom: RDV types (two columns) -->
-          <div class="gcal-rdv-section" id="gcal-rdv">
-            <div class="gcal-rdv-head">Type de RDV</div>
-            <div class="gcal-rdv-cols">
-              <div class="gcal-rdv-col">
-                <div class="gcal-rdv-col-title">📞 Appels</div>
-                <div class="gcal-rdv-item" data-type="call">Comparative assurance vie</div>
-                <div class="gcal-rdv-item" data-type="call">Comparative assurance hypothécaire</div>
-                <div class="gcal-rdv-item target" id="gcal-rdv-target" data-type="call">Comparative assurance invalidité</div>
-                <div class="gcal-rdv-item" data-type="call">Qualification santé / MG</div>
-                <div class="gcal-rdv-item" data-type="call">Suivi client existant</div>
-              </div>
-              <div class="gcal-rdv-col">
-                <div class="gcal-rdv-col-title">🤝 Rencontres</div>
-                <div class="gcal-rdv-item" data-type="meet">Présentation ABF complète</div>
-                <div class="gcal-rdv-item" data-type="meet">Rencontre de placement</div>
-                <div class="gcal-rdv-item" data-type="meet">Planification successorale</div>
-                <div class="gcal-rdv-item" data-type="meet">Signature de documents</div>
-                <div class="gcal-rdv-item" data-type="meet">Corporation — analyse</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Confirm overlay -->
-          <div class="gcal-confirm-overlay" id="gcal-confirm">
-            <div class="gcal-confirm-box">
-              <div class="gcal-confirm-title">Appel — Comparative assurance invalidité</div>
-              <div class="gcal-confirm-info">
-                <div class="gcal-cf-row"><span>Client</span><span>Jacques Bergeron</span></div>
-                <div class="gcal-cf-row"><span>Date</span><span>Mardi 10 mars 2026</span></div>
-                <div class="gcal-cf-row"><span>Heure</span><span>12:00 — 12:30</span></div>
-                <div class="gcal-cf-row"><span>Durée</span><span>30 minutes</span></div>
-              </div>
-              <div class="gcal-cf-opts">
-                <div class="gcal-cf-opt"><span class="gcal-ck on">✓</span>Invitation email au client</div>
-                <div class="gcal-cf-opt"><span class="gcal-ck on">✓</span>Rappel SMS 1h avant</div>
-                <div class="gcal-cf-opt"><span class="gcal-ck">✓</span>Lien Google Meet</div>
-              </div>
-              <div class="gcal-cf-btn" id="gcal-cf-btn">Confirmer la rencontre</div>
-            </div>
-          </div>
-
-          <!-- Success overlay -->
-          <div class="gcal-success-overlay" id="gcal-success">
-            <div class="gcal-success-box">
-              <div class="gcal-success-ic">✅</div>
-              <div class="gcal-success-t">Rencontre confirmée!</div>
-              <div class="gcal-success-sub">Mardi 10 mars 2026 · 12:00</div>
-              <div class="gcal-success-msgs">
-                <div class="gcal-success-msg" data-i="0"><span>📧</span>Invitation envoyée à jacques.bergeron@gmail.com</div>
-                <div class="gcal-success-msg" data-i="1"><span>📅</span>Ajouté à Google Calendar</div>
-                <div class="gcal-success-msg" data-i="2"><span>💬</span>SMS rappel programmé — 10 mars 11:00</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA fin de catégorie Automatisation -->
-<div class="section-cta-row" style="background:var(--ink)">
-  <button class="btn-gold btn-gold-lg" onclick="openWaitlistModal()"><div class="btn-shine"></div>Réserver ma place →</button>
-</div>
-
-<!-- ══════════════════════════════════ TIMELINE ════════ -->
-<section class="timeline-section" id="timeline">
-  <div style="max-width:1300px;margin:0 auto;text-align:center">
-    <div class="sec-label rx">Timeline client</div>
-    <h2 class="sec-title rx">« C'était quand, le dernier appel? »<br><em>On se posait toujours la question.</em> Plus jamais.</h2>
-    <p class="sec-sub rx">Notes, appels, SMS, emails, rencontres, signatures, opportunités — tout est sur une seule ligne du temps. Vous savez exactement où vous en êtes avec chaque client, en un coup d'œil.</p>
-  </div>
-  <div class="tl-wrap rx">
-    <div class="tl-top">
-      <div><div class="tl-top-name">Jacques Bergeron — Timeline complète</div><div class="tl-top-sub">47 interactions · Depuis le 12 jan 2024</div></div>
-      <div class="tl-filters">
-        <div class="tl-filter active">Tout</div>
-        <div class="tl-filter">Notes</div>
-        <div class="tl-filter">Assurances</div>
-        <div class="tl-filter">Appels</div>
-        <div class="tl-filter">Futurs</div>
-      </div>
-    </div>
-    <div class="tl-body">
-      <div class="tl-event"><div class="tl-event-icon tl-icon-sign">✍️</div><div class="tl-event-body"><div class="tl-event-title">Signature reçue — Préavis de remplacement AMF <span class="tag-opp">Conformité</span></div><div class="tl-event-desc">Préavis de remplacement signé via DocuSign et lettre explicative signée via Finox Sign. Police vie entière $750k approuvée. Dossier AMF 100% conforme.</div><div class="tl-event-time">Aujourd'hui · 14:32 · Finox Sign</div></div></div>
-      <div class="tl-event"><div class="tl-event-icon tl-icon-email">✉️</div><div class="tl-event-body"><div class="tl-event-title">Email Agenz reçu — Police approuvée <span class="tag-opp">IA mis à jour auto</span></div><div class="tl-event-desc">Police MT-4821 approuvée standard. IA a mis à jour le dossier, changé le statut pipeline et créé les tâches de suivi automatiquement.</div><div class="tl-event-time">Aujourd'hui · 13:15 · Gmail IA</div></div></div>
-      <div class="tl-event"><div class="tl-event-icon tl-icon-call">📞</div><div class="tl-event-body"><div class="tl-event-title">Appel — Présentation ABF finale</div><div class="tl-event-desc">Rencontre de 45 min — ABF complet présenté, besoins vie $750k, invalidité $5 400/mois acceptés. Client enthousiaste, prêt à procéder. Transcript IA disponible.</div><div class="tl-event-time">19 fév · 10:00 · RingCentral · 45 min</div></div></div>
-      <div class="tl-event"><div class="tl-event-icon tl-icon-note">📝</div><div class="tl-event-body"><div class="tl-event-title">ABF complété — Analyse des besoins financiers</div><div class="tl-event-desc">ABF rempli complet. Valeur nette $1.2M. Besoin vie $750k, invalidité $5 400/mois, MG plan Tranquillité. Corporation analysée — proposition MG propriété partagée à préparer.</div><div class="tl-event-time">17 fév · Dany Lévesque</div></div></div>
-      <div class="tl-event"><div class="tl-event-icon tl-icon-future">🏠</div><div class="tl-event-body"><div class="tl-event-title">Opportunité future — Renouvellement hypothécaire <span class="tag-fut">Automatisé dans 24 mois</span></div><div class="tl-event-desc">Hypothèque $450k arrive à terme mars 2027. Rappel automatique créé — contact prévu 3 mois avant l'échéance pour préparer l'analyse.</div><div class="tl-event-time">Mars 2027 · Rappel auto · IA FINOX</div></div></div>
-      <div class="tl-event"><div class="tl-event-icon tl-icon-opport">💼</div><div class="tl-event-body"><div class="tl-event-title">Opportunité future — Corporation · MG propriété partagée <span class="tag-fut">Q3 2025</span></div><div class="tl-event-desc">Proposition MG propriété partagée pour la corporation de Jacques à préparer. Rencontre planifiée avec son comptable pour Q3 2025.</div><div class="tl-event-time">Sep 2025 · Rencontre planifiée · Comptable confirmé</div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════ OPPORTUNITÉS ══════════ -->
-<section class="opps-section" id="opps">
-  <div style="max-width:1300px;margin:0 auto;text-align:center">
-    <div class="sec-label rx">Module Opportunités futures</div>
-    <h2 class="sec-title rx">On laissait passer des ventes<br><em>sans même s'en apercevoir.</em></h2>
-    <p class="sec-sub rx">Renouvellements hypothécaires, événements de vie, contrats délayés — on les oubliait ou on les découvrait trop tard. FINOX les détecte automatiquement et vous rappelle au bon moment. Plus jamais d'occasion manquée.</p>
-  </div>
-  <div class="opps-grid">
-    <div class="opp-card rx"><div class="opp-icon">🏠</div><div class="opp-name">Renouvellements hypothécaires</div><div class="opp-desc">Rappel automatique 3–6 mois avant la date de renouvellement pour préparer l'analyse et proposer la bonne couverture hypothécaire privée.</div><span class="opp-tag">Auto · 3 mois avant</span></div>
-    <div class="opp-card rx"><div class="opp-icon">🚗</div><div class="opp-name">Assurances auto & habitation</div><div class="opp-desc">Suivi des renouvellements annuels et opportunités de consolidation. Ne laissez plus vos clients renouveler sans vous contacter.</div><span class="opp-tag">Auto · Annuel</span></div>
-    <div class="opp-card rx"><div class="opp-icon">📈</div><div class="opp-name">Rencontres de placement</div><div class="opp-desc">Planification automatique des rencontres de révision de portefeuille selon la fréquence configurée et les changements de marché.</div><span class="opp-tag">Selon fréquence</span></div>
-    <div class="opp-card rx"><div class="opp-icon">👶</div><div class="opp-name">Naissance d'un enfant</div><div class="opp-desc">Détection et rappel pour ajouter l'enfant au REEE, ajuster l'assurance vie et revoir les besoins familiaux lors d'un événement de vie.</div><span class="opp-tag">Événement de vie</span></div>
-    <div class="opp-card rx"><div class="opp-icon">📋</div><div class="opp-name">Contrats délayés — qualifiabilité</div><div class="opp-desc">Suivi automatique des clients qui attendent d'être qualifiables. Rappel à la date cible avec toutes les informations du dossier précédent.</div><span class="opp-tag">Date cible auto</span></div>
-    <div class="opp-card rx"><div class="opp-icon">🤝</div><div class="opp-name">Références & recommandations</div><div class="opp-desc">Rappels stratégiques pour demander une référence aux clients avec un Pulse Vital élevé. Gestion complète du cycle jusqu'à la conversion.</div><span class="opp-tag">Pulse > 80</span></div>
-    <div class="opp-card rx"><div class="opp-icon">⚖️</div><div class="opp-name">Testament & planification successorale</div><div class="opp-desc">Opportunités créées automatiquement selon l'âge, les actifs et les événements familiaux. Rappels coordonnés avec notaires.</div><span class="opp-tag">Événement successoral</span></div>
-    <div class="opp-card rx"><div class="opp-icon">🏢</div><div class="opp-name">Opportunités corporatives</div><div class="opp-desc">Analyse des besoins de la corporation mise à jour automatiquement selon les changements de revenus, actifs et structure. Propositions MG suggérées.</div><span class="opp-tag">Corporation auto</span></div>
-    <div class="opp-card rx"><div class="opp-icon">🔄</div><div class="opp-name">Relances & retours de leads froids</div><div class="opp-desc">Séquences de réengagement automatisées pour les leads non convertis. L'IA suggère le meilleur moment et le bon message selon l'historique.</div><span class="opp-tag">IA prédictif</span></div>
-  </div>
-</section>
-
-<!-- ══════════════════════════ CONFORMITÉ & DOCS ══════ -->
-<section class="conf-section" id="conf">
-  <div style="max-width:1300px;margin:0 auto;text-align:center;margin-bottom:65px">
-    <div class="sec-label rx">Documents & Conformité</div>
-    <h2 class="sec-title rx">On cherchait des fichiers pendant 20 minutes.<br><em>C'est fini.</em></h2>
-    <p class="sec-sub rx">Des fichiers nommés « scan_001.pdf » éparpillés dans Google Drive — on connaît ça. Maintenant, tout est renommé automatiquement selon les normes AMF, envoyé de façon sécurisée et signé électroniquement. Conforme sans y penser.</p>
-  </div>
-  <div class="conf-layout">
-    <div class="conf-list rxl">
-      <div class="conf-item"><div class="conf-ic">📁</div><div class="conf-tx"><h4>Centre de documentation par client</h4><p>Tous les documents du client centralisés dans son dossier, renommés automatiquement selon les normes AMF. Plus jamais de fichiers nommés "scan_001.pdf" dans votre Drive.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">📨</div><div class="conf-tx"><h4>Demande de documents sécurisée</h4><p>Envoyez une demande directement au client. Il uploade ses fichiers via un portail sécurisé — sans email, sans risque de confidentialité, avec confirmation automatique.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">🔒</div><div class="conf-tx"><h4>Envoi sécurisé avec mot de passe</h4><p>Partagez des documents confidentiels avec un lien protégé par mot de passe. Traçabilité complète — qui a accédé, quand, depuis quel appareil.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">✍️</div><div class="conf-tx"><h4>Signature électronique Finox Sign & DocuSign</h4><p>Intégration complète avec Finox Sign (notre plateforme maison) pour les ABF et lettres explicatives, et DocuSign pour les préavis de remplacement. Toutes les signatures liées directement au dossier — traçabilité parfaite pour les audits AMF.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">🗂️</div><div class="conf-tx"><h4>Renommage automatique conforme AMF</h4><p>Chaque document renommé selon la nomenclature AMF — [Client]_[Date]_[Type]. Fini le chaos dans Google Drive, tout est trouvable en 3 secondes.</p></div></div>
-    </div>
-    <div class="rxr">
-      <div class="doc-preview">
-        <div class="dp-header">
-          <div class="dp-icon">📄</div>
-          <div><div class="dp-title">ABF + Lettre explicative — Envoi signature</div><div class="dp-sub">3 documents · Finox Sign · Prêt à signer</div></div>
-          <div class="dp-status">En attente signature</div>
-        </div>
-        <div class="dp-body">
-          <div class="dp-row"><div class="dp-lbl">Document 1</div><div class="dp-val">ABF_BergeronJacques_2025-02-21.pdf — Analyse complète des besoins financiers</div></div>
-          <div class="dp-row"><div class="dp-lbl">Document 2</div><div class="dp-val">Preavis_Remplacement_BergeronJacques_2025-02-21.pdf — AMF obligatoire</div></div>
-          <div class="dp-row"><div class="dp-lbl">Document 3</div><div class="dp-val">Lettre_Explicative_BergeronJacques_2025-02-21.pdf — Générée auto</div></div>
-          <div class="dp-row"><div class="dp-lbl">Envoyé via</div><div class="dp-val">Finox Sign + DocuSign · courriel au client · lien valide 7 jours</div></div>
-          <div class="dp-row"><div class="dp-lbl">Rappels auto</div><div class="dp-val">J+1 · J+3 · J+5 si non signé — SMS + courriel</div></div>
-          <div class="sig-block">
-            <div class="sig-animated-line" id="sig-line-2"></div>
-            <div class="sig-confirm">⏳ En attente de la signature de Jacques Bergeron — Envoyé à 14:34</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ GESTION CABINET ══════ -->
-<section class="cabinet-section" id="cabinet">
-  <div style="max-width:1300px;margin:0 auto;text-align:center;margin-bottom:65px">
-    <div class="sec-label rx">Gestion de cabinet</div>
-    <h2 class="sec-title rx">On gérait notre cabinet avec des spreadsheets.<br><em>Plus maintenant.</em></h2>
-    <p class="sec-sub rx">Conformité Loi 25, registre des plaintes, stats d'équipe, partenariats de partage — tout ça était éparpillé entre 10 outils. On a tout centralisé dans un seul endroit. Votre cabinet au complet, sous contrôle.</p>
-  </div>
-  <div class="cabinet-layout">
-    <div class="conf-list rxl">
-      <div class="conf-item"><div class="conf-ic">📜</div><div class="conf-tx"><h4>Avis de divulgation & politique de confidentialité</h4><p>Rédigez et gérez votre avis de divulgation et votre politique de confidentialité directement dans le CRM. Envoi automatique à chaque nouveau client avec confirmation de lecture électronique.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">📋</div><div class="conf-tx"><h4>Politique et Registre des Plaintes</h4><p>Gérez votre politique de traitement des plaintes et tenez votre registre à jour — conforme aux exigences de l'AMF. Tout est centralisé, traçable et prêt pour les audits.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">🔐</div><div class="conf-tx"><h4>Registre des Incidents de Sécurité & DPO</h4><p>Tenez votre registre des incidents de sécurité et identifiez votre Responsable de la Protection des Données (DPO) directement dans le CRM. Conforme à la Loi 25 sans outil externe.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">📊</div><div class="conf-tx"><h4>Statistiques d'équipe en temps réel</h4><p>Vue directeur avec statistiques de performance par conseiller — primes émises, taux de conversion, Pulse Vital moyen, ABF complétés. Identifiez vos forces et accompagnez votre équipe.</p></div></div>
-      <div class="conf-item"><div class="conf-ic">👥</div><div class="conf-tx"><h4>Gestion d'équipe simplifiée</h4><p>Gérez facilement vos membres d'équipe — ajout, retrait, permissions par module. Chaque conseiller a son espace, ses clients et ses rapports avec un contrôle granulaire du directeur.</p></div></div>
-    </div>
-    <div class="rxr">
-      <div class="cabinet-partnership-visual">
-        <div style="text-align:center;margin-bottom:30px">
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,42px);font-weight:300;line-height:1.08;margin-bottom:14px">Partenariats de partage —<br><em style="font-style:italic;color:var(--g)">en un clic</em></h3>
-          <p style="font-size:14px;line-height:1.8;color:var(--cd)">On voulait que l'adjointe accède aux dossiers de plusieurs conseillers sans configuration complexe. Un clic. C'est fait.</p>
-        </div>
-        <!-- Partnership diagram -->
-        <div class="partnership-diagram" id="partnership-diagram">
-          <svg viewBox="0 0 480 340" style="width:100%;display:block">
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="var(--gl)"/>
-                <stop offset="100%" stop-color="var(--g)"/>
-              </linearGradient>
-            </defs>
-            <!-- Dashed background lines (edge to edge) -->
-            <line x1="123" y1="153" x2="335" y2="69" stroke="rgba(196,162,74,.12)" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="126" y1="170" x2="332" y2="170.01" stroke="rgba(196,162,74,.12)" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="123" y1="187" x2="335" y2="271" stroke="rgba(196,162,74,.12)" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <!-- Gold animated lines (edge to edge) -->
-            <line class="pline pline-1" x1="123" y1="153" x2="335" y2="69" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
-            <line class="pline pline-2" x1="126" y1="170" x2="332" y2="170.01" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
-            <line class="pline pline-3" x1="123" y1="187" x2="335" y2="271" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Adjointe circle (left) -->
-            <g class="partner-node" style="cursor:default">
-              <circle cx="80" cy="170" r="46" fill="#111114" stroke="rgba(196,162,74,.3)" stroke-width="2"/>
-              <circle cx="80" cy="170" r="46" fill="none" stroke="rgba(196,162,74,.06)" stroke-width="8"/>
-              <text x="80" y="166" text-anchor="middle" fill="var(--g)" font-size="13" font-family="Cabinet Grotesk,sans-serif" font-weight="700">Adjointe</text>
-              <text x="80" y="181" text-anchor="middle" fill="var(--cd)" font-size="8" font-family="JetBrains Mono,monospace">Accès partagé</text>
-            </g>
-            <!-- Conseiller 1 (top right) -->
-            <g class="partner-node" style="cursor:default">
-              <circle cx="370" cy="55" r="40" fill="#111114" stroke="rgba(100,180,255,.25)" stroke-width="2"/>
-              <circle cx="370" cy="55" r="40" fill="none" stroke="rgba(100,180,255,.04)" stroke-width="6"/>
-              <text x="370" y="51" text-anchor="middle" fill="var(--blue)" font-size="11" font-family="Cabinet Grotesk,sans-serif" font-weight="600">Conseiller 1</text>
-              <text x="370" y="65" text-anchor="middle" fill="var(--cd)" font-size="8" font-family="JetBrains Mono,monospace">147 clients</text>
-            </g>
-            <!-- Conseiller 2 (middle right) -->
-            <g class="partner-node" style="cursor:default">
-              <circle cx="370" cy="170" r="40" fill="#111114" stroke="rgba(100,180,255,.25)" stroke-width="2"/>
-              <circle cx="370" cy="170" r="40" fill="none" stroke="rgba(100,180,255,.04)" stroke-width="6"/>
-              <text x="370" y="166" text-anchor="middle" fill="var(--blue)" font-size="11" font-family="Cabinet Grotesk,sans-serif" font-weight="600">Conseiller 2</text>
-              <text x="370" y="180" text-anchor="middle" fill="var(--cd)" font-size="8" font-family="JetBrains Mono,monospace">89 clients</text>
-            </g>
-            <!-- Conseiller 3 (bottom right) -->
-            <g class="partner-node" style="cursor:default">
-              <circle cx="370" cy="285" r="40" fill="#111114" stroke="rgba(100,180,255,.25)" stroke-width="2"/>
-              <circle cx="370" cy="285" r="40" fill="none" stroke="rgba(100,180,255,.04)" stroke-width="6"/>
-              <text x="370" y="281" text-anchor="middle" fill="var(--blue)" font-size="11" font-family="Cabinet Grotesk,sans-serif" font-weight="600">Conseiller 3</text>
-              <text x="370" y="295" text-anchor="middle" fill="var(--cd)" font-size="8" font-family="JetBrains Mono,monospace">64 clients</text>
-            </g>
-          </svg>
-        </div>
-        <div class="tag-row" style="justify-content:center;margin-top:24px">
-          <span class="pill-tag gold">Partage en un clic</span>
-          <span class="pill-tag">Permissions granulaires</span>
-          <span class="pill-tag blue">Multi-conseiller</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tools-section comparator-hero" id="tools">
-  <div style="text-align:center;max-width:1300px;margin:0 auto">
-    <div class="sec-label rx">Comparateur d'assurance</div>
-    <h2 class="sec-title rx">On utilisait un comparateur laid.<br><em>C'est fini.</em></h2>
-    <p class="sec-sub rx">LifeGuide, Compulife, WinQuote — on les a tous essayés. Interfaces des années 2000, données pas toujours à jour, rien d'intégré au dossier client. Alors on a bâti le nôtre. Toutes les compagnies du Québec et du Canada. Un seul outil. Zéro compromis.</p>
-  </div>
-
-  <!-- CTA invitation -->
-  <div class="comp-try-cta rx" style="margin-top:40px;margin-bottom:20px;text-align:center">
-    <p style="font-size:17px;color:var(--cd);line-height:1.7;max-width:700px;margin:0 auto">
-      <span style="font-size:22px">👇</span> <strong style="color:var(--g)">Essayez par vous-même</strong> — Cliquez sur <em>« Comparer les prix »</em> pour voir le comparateur en action, en temps réel.
-    </p>
-  </div>
-
-  <div class="comp-frame rx" id="comp-frame">
-    <div class="comp-chrome">
-      <div class="chrome-dots">
-        <div class="chrome-dot" style="background:#FF5F57"></div>
-        <div class="chrome-dot" style="background:#FEBC2E"></div>
-        <div class="chrome-dot" style="background:#28C840"></div>
-      </div>
-      <div class="chrome-url">app.finox.ca/outils/comparateur</div>
-      <div class="comp-chrome-badge">Live · Connecté à toutes les compagnies</div>
-    </div>
-    <div class="comp-body">
-      <!-- Interactive comparator demo -->
-      <div class="comp-demo" id="comp-demo">
-        <!-- Top bar -->
-        <div class="comp-demo-topbar">
-          <div class="comp-demo-topbar-title"><span>📊</span> Calculateur d'Assurance Vie</div>
-          <div class="comp-demo-topbar-actions">
-            <div class="comp-demo-action-btn">📄 Export PDF</div>
-            <div class="comp-demo-action-btn primary">💾 Sauvegarder</div>
-          </div>
-        </div>
-
-        <div class="comp-demo-grid">
-          <!-- LEFT: Form inputs -->
-          <div class="comp-demo-left">
-            <div class="comp-demo-section-title">👤 Profil Client</div>
-
-            <div class="comp-demo-field">
-              <div class="comp-demo-label">Âge le plus proche</div>
-              <div class="comp-demo-input">35</div>
-            </div>
-            <div class="comp-demo-field">
-              <div class="comp-demo-label">Sexe</div>
-              <div class="comp-demo-input">Homme <span class="comp-chevron">▾</span></div>
-            </div>
-            <div class="comp-demo-field">
-              <div class="comp-demo-label">Usage du tabac</div>
-              <div class="comp-demo-input">Non-fumeur <span class="comp-chevron">▾</span></div>
-            </div>
-
-            <div class="comp-demo-section-title" style="margin-top:18px">🔍 Critères de recherche</div>
-
-            <div class="comp-demo-field">
-              <div class="comp-demo-label">Montant d'assurance ($)</div>
-              <div class="comp-demo-input">250 000</div>
-            </div>
-            <div class="comp-demo-field">
-              <div class="comp-demo-label">Type d'assurance</div>
-              <div class="comp-demo-input">Temporaire <span class="comp-chevron">▾</span></div>
-            </div>
-            <div class="comp-demo-field">
-              <div class="comp-demo-label">Durée</div>
-              <div class="comp-demo-input">20 ans <span class="comp-chevron">▾</span></div>
-            </div>
-
-            <button class="comp-demo-btn" id="comp-demo-btn" onclick="runComparatorDemo()">
-              Comparer les prix 🔍
-            </button>
-          </div>
-
-          <!-- RIGHT: Results area -->
-          <div class="comp-demo-right" id="comp-demo-results">
-            <div class="comp-demo-empty">
-              <div style="font-size:42px;margin-bottom:12px">💰</div>
-              <div style="font-size:15px;font-weight:700;color:var(--cr);margin-bottom:6px">Prêt à comparer?</div>
-              <div style="font-size:12px;color:var(--cm)">Cliquez sur « Comparer les prix » pour voir les résultats</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Description du comparateur -->
-  <div class="comp-desc-layout rx" style="margin-top:80px">
-    <div class="rxl">
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,56px);font-weight:300;line-height:1.05;margin-bottom:22px">Le seul comparateur <em style="font-style:italic;color:var(--g)">dont vous aurez besoin</em></h3>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:18px">Connecté à <strong style="color:var(--cr)">toutes les compagnies au Québec et au Canada</strong>. L'interface est moderne et claire — pas un écran de DOS des années 90. Vos clients vont être impressionnés.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:18px">Le temporaire décroissant? Disponible. Le conjoint premier et dernier décès? Aussi. Et les données de l'ABF — <strong style="color:var(--cr)">âge le plus proche, sexe, statut fumeur</strong> — sont importées automatiquement. Zéro ressaisie.</p>
-      <p style="font-size:15px;line-height:1.9;color:var(--cd);margin-bottom:26px">Exportez en PDF, envoyez au client par courriel sécurisé, ou intégrez directement dans l'ABF. Tout ça en quelques clics. On a arrêté de perdre du temps, vous aussi.</p>
-      <div class="tag-row">
-        <span class="pill-tag gold">Toutes les compagnies QC & Canada</span>
-        <span class="pill-tag gold">Données ABF auto-importées</span>
-        <span class="pill-tag">T-décroissant disponible</span>
-        <span class="pill-tag">Conjoint 1er & dernier décès</span>
-        <span class="pill-tag gold">Export PDF & envoi client</span>
-      </div>
-    </div>
-    <div class="rxr" style="display:flex;flex-direction:column;gap:14px">
-      <div class="comp-feature-card">
-        <div class="comp-feature-icon">🏢</div>
-        <div class="comp-feature-text">
-          <h4>Tous les assureurs du Canada</h4>
-          <p>iA, Canada Vie, Sun Life, Manuvie, Desjardins, RBC, BMO, Empire, Beneva, UV, Humania, Assomption — tous connectés.</p>
-        </div>
-      </div>
-      <div class="comp-feature-card">
-        <div class="comp-feature-icon">⚡</div>
-        <div class="comp-feature-text">
-          <h4>Résultats en temps réel</h4>
-          <p>Les taux sont toujours à jour — synchronisés directement avec les barèmes des compagnies. Zéro délai.</p>
-        </div>
-      </div>
-      <div class="comp-feature-card">
-        <div class="comp-feature-icon">🔗</div>
-        <div class="comp-feature-text">
-          <h4>Intégré au dossier client</h4>
-          <p>Sélectionnez un produit et il s'ajoute directement au dossier ABF — primes, couvertures, tout est lié.</p>
-        </div>
-      </div>
-      <div class="comp-feature-card">
-        <div class="comp-feature-icon">📄</div>
-        <div class="comp-feature-text">
-          <h4>Export PDF professionnel</h4>
-          <p>Générez un comparatif PDF élégant à présenter au client — avec votre logo et vos coordonnées.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ CALCULATEURS INDIVIDUELS ═════════ -->
-
-<!-- 02 — Assurance hypothécaire -->
-<section class="tool-individual-section" id="tool-hypo">
-  <div style="text-align:center;max-width:1300px;margin:0 auto 60px">
-    <div class="sec-label rx">Calculateur intégré</div>
-    <h2 class="sec-title rx">Le client pense payer 39 $/mois.<br><em>La réalité? 57 $.</em></h2>
-    <p class="sec-sub rx">On avait de la misère à expliquer le vrai coût de l'assurance bancaire avec des mots. Maintenant, on le montre noir sur blanc — chiffres, graphiques, comparaison directe. La vente se fait toute seule.</p>
-  </div>
-  <div class="calc-frame rx">
-    <div class="comp-chrome">
-      <div class="chrome-dots"><div class="chrome-dot" style="background:#FF5F57"></div><div class="chrome-dot" style="background:#FEBC2E"></div><div class="chrome-dot" style="background:#28C840"></div></div>
-      <div class="chrome-url">app.finox.ca/outils/hypothecaire</div>
-    </div>
-    <div class="calc-app">
-      <div class="calc-topbar">
-        <div class="calc-topbar-title"><span>🏠</span> Calculateur assurance hypothécaire — Vrai coût bancaire</div>
-      </div>
-      <div class="calc-body-grid">
-        <!-- Left column -->
-        <div class="calc-left">
-          <!-- Params du prêt -->
-          <div class="calc-card">
-            <div class="calc-card-title">Paramètres du prêt</div>
-            <div class="calc-param-grid">
-              <div class="calc-param">
-                <div class="calc-param-label">Montant du prêt hypothécaire</div>
-                <div class="calc-param-value">360 000 $</div>
-              </div>
-              <div class="calc-param">
-                <div class="calc-param-label">Terme du prêt</div>
-                <div class="calc-param-value">5 ans</div>
-              </div>
-              <div class="calc-param">
-                <div class="calc-param-label">Amortissement</div>
-                <div class="calc-param-value">25 ans</div>
-              </div>
-              <div class="calc-param">
-                <div class="calc-param-label">Taux SANS assurance</div>
-                <div class="calc-param-value">4,39 %</div>
-              </div>
-              <div class="calc-param">
-                <div class="calc-param-label">Prime assurance</div>
-                <div class="calc-param-value calc-param-accent">0,20 %</div>
-              </div>
-              <div class="calc-param">
-                <div class="calc-param-label">Taux AVEC assurance</div>
-                <div class="calc-param-value calc-param-red">4,59 %</div>
-              </div>
-            </div>
-          </div>
-          <!-- Comparison cards -->
-          <div class="hypo-compare-row">
-            <div class="hypo-compare-card hypo-green">
-              <div class="hypo-compare-badge">SANS assurance bancaire</div>
-              <div class="hypo-compare-big">1 956,80 <span>$/mois</span></div>
-              <div class="hypo-compare-detail">
-                <div class="hypo-detail-row"><span>Taux</span><strong>4,39 %</strong></div>
-                <div class="hypo-detail-row"><span>Solde après 5 ans</span><strong>307 096 $</strong></div>
-              </div>
-            </div>
-            <div class="hypo-compare-card hypo-red">
-              <div class="hypo-compare-badge">AVEC assurance bancaire</div>
-              <div class="hypo-compare-big">1 996,03 <span>$/mois</span></div>
-              <div class="hypo-compare-detail">
-                <div class="hypo-detail-row"><span>Taux</span><strong>4,59 %</strong></div>
-                <div class="hypo-detail-row"><span>Solde après 5 ans</span><strong>309 149 $</strong></div>
-              </div>
-            </div>
-          </div>
-          <!-- Ce que le client pense -->
-          <div class="calc-card">
-            <div class="calc-card-title">Ce que le client pense VS la réalité</div>
-            <div class="hypo-myth-row">
-              <div class="hypo-myth">
-                <div class="hypo-myth-label">Coût RÉEL total</div>
-                <div class="hypo-myth-val hypo-val-red">57,28 $/mois</div>
-              </div>
-              <div class="hypo-myth">
-                <div class="hypo-myth-label">Ce que le client pense payer</div>
-                <div class="hypo-myth-val">39,23 $/mois</div>
-              </div>
-              <div class="hypo-myth">
-                <div class="hypo-myth-label">Coût réel vs perception</div>
-                <div class="hypo-myth-val hypo-val-red">+46 % de plus</div>
-              </div>
-            </div>
-          </div>
-          <!-- Décomposition -->
-          <div class="calc-card">
-            <div class="calc-card-title">Décomposition du coût RÉEL</div>
-            <div class="hypo-decomp">
-              <div class="hypo-decomp-row"><span>Coût FDCR (portion assurance)</span><strong>39,23 $/mois</strong></div>
-              <div class="hypo-decomp-row"><span>Coût FCDR (perte rendement)</span><strong>18,05 $/mois</strong></div>
-              <div class="hypo-decomp-row hypo-decomp-total"><span>Coût RÉEL total de l'assurance bancaire</span><strong>57,28 $/mois</strong></div>
-            </div>
-          </div>
-        </div>
-        <!-- Right column -->
-        <div class="calc-right">
-          <div class="calc-card calc-card-highlight">
-            <div class="calc-card-title" style="color:var(--g)">Coût RÉEL mensuel</div>
-            <div class="calc-big-number">57,28 $<span>/mois</span></div>
-            <div class="calc-big-sub">vs ce que le client pense payer : 39,23 $/mois</div>
-            <div class="hypo-decomp" style="margin-top:16px">
-              <div class="hypo-decomp-row"><span>Par année</span><strong>687 $</strong></div>
-              <div class="hypo-decomp-row"><span>Sur le terme (5 ans)</span><strong>3 437 $</strong></div>
-            </div>
-          </div>
-          <div class="calc-card">
-            <div class="calc-card-title">Comparaison — Assurance individuelle</div>
-            <div class="hypo-vs-grid">
-              <div class="hypo-vs-item">
-                <div class="hypo-vs-label">Capital bancaire</div>
-                <div class="hypo-vs-val hypo-val-red">Décroissant</div>
-              </div>
-              <div class="hypo-vs-item">
-                <div class="hypo-vs-label">Capital individuelle</div>
-                <div class="hypo-vs-val hypo-val-green">Fixe</div>
-              </div>
-              <div class="hypo-vs-item">
-                <div class="hypo-vs-label">Cessible</div>
-                <div class="hypo-vs-val hypo-val-red">Non</div>
-              </div>
-              <div class="hypo-vs-item">
-                <div class="hypo-vs-label">Cessible (individuelle)</div>
-                <div class="hypo-vs-val hypo-val-green">Oui</div>
-              </div>
-              <div class="hypo-vs-item">
-                <div class="hypo-vs-label">Bénéficiaire</div>
-                <div class="hypo-vs-val hypo-val-red">La banque</div>
-              </div>
-              <div class="hypo-vs-item">
-                <div class="hypo-vs-label">Bénéficiaire (individuelle)</div>
-                <div class="hypo-vs-val hypo-val-green">Votre choix</div>
-              </div>
-            </div>
-          </div>
-          <div class="calc-card">
-            <div class="calc-card-title">Pourquoi l'assurance privée gagne</div>
-            <div class="hypo-reasons">
-              <div class="hypo-reason"><span class="hypo-reason-icon">✓</span>Capital fixe — ne diminue jamais</div>
-              <div class="hypo-reason"><span class="hypo-reason-icon">✓</span>Cessible à un autre prêteur</div>
-              <div class="hypo-reason"><span class="hypo-reason-icon">✓</span>Convertible en permanente</div>
-              <div class="hypo-reason"><span class="hypo-reason-icon">✓</span>Le bénéficiaire est votre choix</div>
-              <div class="hypo-reason"><span class="hypo-reason-icon">✓</span>Coût réel 3× moins cher</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 — Budget personnel -->
-<section class="tool-individual-section tool-alt" id="tool-budget">
-  <div style="text-align:center;max-width:1300px;margin:0 auto 60px">
-    <div class="sec-label rx">Calculateur intégré</div>
-    <h2 class="sec-title rx">On voulait voir la capacité d'épargne du client.<br><em>En un coup d'œil.</em></h2>
-    <p class="sec-sub rx">Budget détaillé, ratios financiers et recommandations automatiques. Le client voit clairement où il en est — et vous savez exactement quoi lui proposer. Plus de devinettes.</p>
-  </div>
-  <div class="calc-frame rx">
-    <div class="comp-chrome">
-      <div class="chrome-dots"><div class="chrome-dot" style="background:#FF5F57"></div><div class="chrome-dot" style="background:#FEBC2E"></div><div class="chrome-dot" style="background:#28C840"></div></div>
-      <div class="chrome-url">app.finox.ca/outils/budget</div>
-    </div>
-    <div class="calc-app">
-      <div class="calc-topbar">
-        <div class="calc-topbar-title"><span>💼</span> Budget Personnel</div>
-        <div class="calc-topbar-sub">Analyse complète des revenus et dépenses</div>
-      </div>
-      <!-- Summary KPIs -->
-      <div class="budget-kpi-row">
-        <div class="budget-kpi">
-          <div class="budget-kpi-label">Dépenses</div>
-          <div class="budget-kpi-val" style="color:var(--red)">2 850 $</div>
-        </div>
-        <div class="budget-kpi">
-          <div class="budget-kpi-label">Revenus</div>
-          <div class="budget-kpi-val" style="color:var(--green)">11 327 $</div>
-        </div>
-        <div class="budget-kpi">
-          <div class="budget-kpi-label">Surplus</div>
-          <div class="budget-kpi-val" style="color:var(--g)">8 477 $</div>
-        </div>
-        <div class="budget-kpi">
-          <div class="budget-kpi-label">Capacité épargne</div>
-          <div class="budget-kpi-val" style="color:var(--green)">74,8 %</div>
-        </div>
-      </div>
-      <div class="calc-body-grid">
-        <!-- Left — categories -->
-        <div class="calc-left">
-          <div class="calc-card">
-            <div class="calc-card-title">Détail des revenus et dépenses</div>
-            <div class="budget-cat-list">
-              <div class="budget-cat budget-cat-income">
-                <div class="budget-cat-icon" style="background:rgba(62,200,154,.12);color:var(--green)">💰</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Revenus</div></div>
-                <div class="budget-cat-amount" style="color:var(--green)">11 327 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(74,142,212,.12);color:var(--blue)">🏠</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Habitation</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:53%;background:var(--blue)"></div></div></div>
-                <div class="budget-cat-amount">1 500 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(138,106,228,.12);color:var(--purple)">🚗</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Transport</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:9%;background:var(--purple)"></div></div></div>
-                <div class="budget-cat-amount">250 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(212,130,74,.12);color:var(--orange)">🍔</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Alimentation</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:11%;background:var(--orange)"></div></div></div>
-                <div class="budget-cat-amount">300 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(196,162,74,.12);color:var(--g)">🛡️</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Assurances personnelles</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:5%;background:var(--g)"></div></div></div>
-                <div class="budget-cat-amount">150 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(196,74,74,.12);color:var(--red)">🎮</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Loisirs & Personnel</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:18%;background:var(--red)"></div></div></div>
-                <div class="budget-cat-amount">500 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(138,106,228,.12);color:var(--purple)">💳</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Remboursement de dettes</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:5%;background:var(--purple)"></div></div></div>
-                <div class="budget-cat-amount">150 $</div>
-              </div>
-              <div class="budget-cat">
-                <div class="budget-cat-icon" style="background:rgba(62,200,154,.12);color:var(--green)">📈</div>
-                <div class="budget-cat-info"><div class="budget-cat-name">Épargne & Investissements</div><div class="budget-cat-bar"><div class="budget-cat-fill" style="width:0%;background:var(--green)"></div></div></div>
-                <div class="budget-cat-amount" style="color:var(--cm)">0 $</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Right — ratios + recommandations -->
-        <div class="calc-right">
-          <div class="calc-card">
-            <div class="calc-card-title">Ratios financiers</div>
-            <div class="budget-ratio-grid">
-              <div class="budget-ratio">
-                <div class="budget-ratio-label">Ratio logement</div>
-                <div class="budget-ratio-val" style="color:var(--green)">13 %</div>
-                <div class="budget-ratio-bar"><div class="budget-ratio-fill" style="width:13%;background:var(--green)"></div></div>
-                <div class="budget-ratio-note">Excellent — sous le seuil de 32 %</div>
-              </div>
-              <div class="budget-ratio">
-                <div class="budget-ratio-label">Ratio endettement</div>
-                <div class="budget-ratio-val" style="color:var(--green)">15 %</div>
-                <div class="budget-ratio-bar"><div class="budget-ratio-fill" style="width:15%;background:var(--green)"></div></div>
-                <div class="budget-ratio-note">Excellent — sous le seuil de 40 %</div>
-              </div>
-              <div class="budget-ratio">
-                <div class="budget-ratio-label">Épargne budgétée</div>
-                <div class="budget-ratio-val" style="color:var(--red)">0 %</div>
-                <div class="budget-ratio-bar"><div class="budget-ratio-fill" style="width:0%;background:var(--red)"></div></div>
-                <div class="budget-ratio-note">Aucune épargne budgétée — à corriger</div>
-              </div>
-            </div>
-          </div>
-          <div class="calc-card calc-card-highlight">
-            <div class="calc-card-title" style="color:var(--g)">Recommandations</div>
-            <div class="budget-reco-list">
-              <div class="budget-reco"><span class="budget-reco-icon" style="color:var(--green)">✓</span><div><strong>Excellente gestion !</strong><br>Vos dépenses sont bien contrôlées avec un surplus important.</div></div>
-              <div class="budget-reco"><span class="budget-reco-icon" style="color:var(--g)">💡</span><div><strong>Allouez votre surplus</strong><br>8 477 $/mois de surplus disponible — allouez-le à l'épargne et aux investissements.</div></div>
-              <div class="budget-reco"><span class="budget-reco-icon" style="color:var(--blue)">🛡️</span><div><strong>Fonds d'urgence</strong><br>Visez 3 à 6 mois de dépenses en fonds d'urgence (8 550 $ – 17 100 $).</div></div>
-              <div class="budget-reco"><span class="budget-reco-icon" style="color:var(--purple)">📈</span><div><strong>Planification retraite</strong><br>Avec votre capacité d'épargne, maximisez vos REER et CELI.</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 — REEE -->
-<section class="tool-individual-section" id="tool-reee">
-  <div style="text-align:center;max-width:1300px;margin:0 auto 60px">
-    <div class="sec-label rx">Calculateur intégré</div>
-    <h2 class="sec-title rx">Les parents veulent des chiffres concrets.<br><em>On leur donne.</em></h2>
-    <p class="sec-sub rx">Subventions fédérales, provinciales, projections de rendement — tout calculé automatiquement. Le client voit combien il va accumuler pour les études de son enfant. Pas de brochure générique. Ses vrais chiffres.</p>
-  </div>
-  <div class="calc-frame rx">
-    <div class="comp-chrome">
-      <div class="chrome-dots"><div class="chrome-dot" style="background:#FF5F57"></div><div class="chrome-dot" style="background:#FEBC2E"></div><div class="chrome-dot" style="background:#28C840"></div></div>
-      <div class="chrome-url">app.finox.ca/outils/reee</div>
-    </div>
-    <div class="calc-app">
-      <div class="calc-topbar">
-        <div class="calc-topbar-title"><span>🎓</span> Calculateur REEE</div>
-        <div class="calc-topbar-sub">Projections avec subventions SCEE, IQEE et BEC</div>
-      </div>
-      <div class="calc-body-grid">
-        <!-- Left — sliders/params -->
-        <div class="calc-left">
-          <div class="calc-card">
-            <div class="calc-card-title">Paramètres</div>
-            <div class="reee-sliders">
-              <div class="reee-slider-group">
-                <div class="reee-slider-row"><span class="reee-slider-label">Âge de l'enfant</span><span class="reee-slider-val">2 ans</span></div>
-                <div class="reee-track"><div class="reee-fill" style="width:11%"></div><div class="reee-thumb" style="left:11%"></div></div>
-              </div>
-              <div class="reee-slider-group">
-                <div class="reee-slider-row"><span class="reee-slider-label">Contribution mensuelle</span><span class="reee-slider-val" style="color:var(--g)">200 $</span></div>
-                <div class="reee-track"><div class="reee-fill" style="width:48%"></div><div class="reee-thumb" style="left:48%"></div></div>
-              </div>
-              <div class="reee-slider-group">
-                <div class="reee-slider-row"><span class="reee-slider-label">Revenu familial net</span><span class="reee-slider-val">50 000 $ – 100 000 $</span></div>
-                <div class="reee-track"><div class="reee-fill" style="width:55%"></div><div class="reee-thumb" style="left:55%"></div></div>
-              </div>
-              <div class="reee-slider-group">
-                <div class="reee-slider-row"><span class="reee-slider-label">Taux de rendement annuel</span><span class="reee-slider-val">5,5 %</span></div>
-                <div class="reee-track"><div class="reee-fill" style="width:55%"></div><div class="reee-thumb" style="left:55%"></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="calc-card">
-            <div class="calc-card-title">Détail des subventions</div>
-            <div class="reee-subs-list">
-              <div class="reee-sub-row">
-                <div class="reee-sub-info"><span class="reee-sub-dot" style="background:var(--blue)"></span>SCEE (fédéral)</div>
-                <div class="reee-sub-val" style="color:var(--blue)">6 550 $</div>
-              </div>
-              <div class="reee-sub-row">
-                <div class="reee-sub-info"><span class="reee-sub-dot" style="background:var(--blue)"></span>SCEE supplémentaire</div>
-                <div class="reee-sub-val" style="color:var(--blue)">750 $</div>
-              </div>
-              <div class="reee-sub-row">
-                <div class="reee-sub-info"><span class="reee-sub-dot" style="background:var(--purple)"></span>IQEE (Québec)</div>
-                <div class="reee-sub-val" style="color:var(--purple)">3 275 $</div>
-              </div>
-              <div class="reee-sub-row">
-                <div class="reee-sub-info"><span class="reee-sub-dot" style="background:var(--purple)"></span>IQEE supplémentaire</div>
-                <div class="reee-sub-val" style="color:var(--purple)">375 $</div>
-              </div>
-              <div class="reee-sub-row reee-sub-total">
-                <div class="reee-sub-info">Total subventions</div>
-                <div class="reee-sub-val" style="color:var(--g)">10 950 $</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Right — total + breakdown -->
-        <div class="calc-right">
-          <div class="calc-card calc-card-highlight" style="text-align:center">
-            <div class="calc-card-title" style="color:var(--g)">Valeur totale estimée à 18 ans</div>
-            <div class="calc-big-number">74 411 $</div>
-            <!-- Donut SVG -->
-            <svg viewBox="0 0 140 140" width="160" height="160" style="margin:20px auto;display:block">
-              <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>
-              <circle cx="70" cy="70" r="54" fill="none" stroke="var(--g)" stroke-width="16" stroke-dasharray="339.3" stroke-dashoffset="175.3" transform="rotate(-90 70 70)" stroke-linecap="round"/>
-              <circle cx="70" cy="70" r="54" fill="none" stroke="var(--green)" stroke-width="16" stroke-dasharray="339.3" stroke-dashoffset="214.8" transform="rotate(77 70 70)" stroke-linecap="round"/>
-              <circle cx="70" cy="70" r="54" fill="none" stroke="var(--blue)" stroke-width="16" stroke-dasharray="339.3" stroke-dashoffset="289.4" transform="rotate(197 70 70)" stroke-linecap="round"/>
-            </svg>
-            <div class="reee-breakdown">
-              <div class="reee-break-item"><span class="reee-break-dot" style="background:var(--g)"></span><span>Vos contributions</span><strong style="color:var(--g)">36 000 $</strong></div>
-              <div class="reee-break-item"><span class="reee-break-dot" style="background:var(--blue)"></span><span>Subventions gouv.</span><strong style="color:var(--blue)">10 950 $</strong></div>
-              <div class="reee-break-item"><span class="reee-break-dot" style="background:var(--green)"></span><span>Rendement</span><strong style="color:var(--green)">27 461 $</strong></div>
-            </div>
-          </div>
-          <div class="calc-card" style="text-align:center">
-            <button class="calc-save-btn">Enregistrer le scénario</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 — Propriété partagée -->
-<section class="tool-individual-section tool-alt" id="tool-mg">
-  <div style="text-align:center;max-width:1300px;margin:0 auto 60px">
-    <div class="sec-label rx">Calculateur intégré</div>
-    <h2 class="sec-title rx">La MG propriété partagée,<br><em>simplifiée pour la vente.</em></h2>
-    <p class="sec-sub rx">On avait de la misère à expliquer le concept aux entrepreneurs. Maintenant, les chiffres parlent d'eux-mêmes — avantage fiscal, retour net, comparaison directe avec le placement corporatif. Le client comprend en 30 secondes.</p>
-  </div>
-  <div class="calc-frame rx">
-    <div class="comp-chrome">
-      <div class="chrome-dots"><div class="chrome-dot" style="background:#FF5F57"></div><div class="chrome-dot" style="background:#FEBC2E"></div><div class="chrome-dot" style="background:#28C840"></div></div>
-      <div class="chrome-url">app.finox.ca/outils/propriete-partagee</div>
-    </div>
-    <div class="calc-app">
-      <div class="calc-topbar">
-        <div class="calc-topbar-title"><span>🏗️</span> Calculateur MG — Propriété partagée</div>
-        <div class="calc-topbar-sub">Analyse concept AMG pour entrepreneurs</div>
-      </div>
-      <!-- KPI cards -->
-      <div class="ibl-kpi-row">
-        <div class="ibl-kpi">
-          <div class="ibl-kpi-label">Protection MG</div>
-          <div class="ibl-kpi-val">800 000 $</div>
-        </div>
-        <div class="ibl-kpi">
-          <div class="ibl-kpi-label">Prime totale/an</div>
-          <div class="ibl-kpi-val">10 309 $</div>
-        </div>
-        <div class="ibl-kpi">
-          <div class="ibl-kpi-label">Retour net après 15 ans</div>
-          <div class="ibl-kpi-val" style="color:var(--green)">129 166 $</div>
-        </div>
-        <div class="ibl-kpi">
-          <div class="ibl-kpi-label">Impôt économisé</div>
-          <div class="ibl-kpi-val" style="color:var(--g)">92 992 $</div>
-        </div>
-      </div>
-      <div class="calc-body-grid">
-        <!-- Left — hypothèses -->
-        <div class="calc-left">
-          <div class="calc-card">
-            <div class="calc-card-title">Hypothèses</div>
-            <div class="ibl-hypo-list">
-              <div class="ibl-hypo-section">Taux d'imposition</div>
-              <div class="ibl-hypo-row"><span>Taux marginal corporatif</span><strong>26,50 %</strong></div>
-              <div class="ibl-hypo-row"><span>Taux marginal personnel</span><strong>53,31 %</strong></div>
-              <div class="ibl-hypo-section">Taux d'intérêt</div>
-              <div class="ibl-hypo-row"><span>Taux de rendement placement</span><strong>5,00 %</strong></div>
-              <div class="ibl-hypo-row"><span>Taux du prêt collatéral</span><strong>4,50 %</strong></div>
-              <div class="ibl-hypo-section">Paramètres MG</div>
-              <div class="ibl-hypo-row"><span>Capital assuré</span><strong>800 000 $</strong></div>
-              <div class="ibl-hypo-row"><span>Prime annuelle totale</span><strong>10 309 $</strong></div>
-              <div class="ibl-hypo-row"><span>Durée de l'analyse</span><strong>15 ans</strong></div>
-              <div class="ibl-hypo-row"><span>Part corporative de la prime</span><strong>65 %</strong></div>
-            </div>
-          </div>
-        </div>
-        <!-- Right — résultats -->
-        <div class="calc-right">
-          <div class="calc-card">
-            <div class="calc-card-title">Résultats du concept</div>
-            <div class="ibl-results-list">
-              <div class="ibl-hypo-section">Répartition des primes</div>
-              <div class="ibl-hypo-row"><span>Prime corporative (65 %)</span><strong>6 701 $</strong></div>
-              <div class="ibl-hypo-row"><span>Prime personnelle (35 %)</span><strong>3 608 $</strong></div>
-              <div class="ibl-hypo-section">Illustration du retour — 15 ans</div>
-              <div class="ibl-hypo-row"><span>Valeur de rachat à 15 ans</span><strong>189 450 $</strong></div>
-              <div class="ibl-hypo-row"><span>Remboursement prêt collatéral</span><strong>-60 284 $</strong></div>
-              <div class="ibl-hypo-row ibl-hypo-highlight"><span>Retour net à l'assuré</span><strong style="color:var(--green)">129 166 $</strong></div>
-            </div>
-          </div>
-          <!-- Comparison -->
-          <div class="ibl-compare-row">
-            <div class="ibl-compare-card ibl-green">
-              <div class="ibl-compare-label">Concept AMG Partagée</div>
-              <div class="ibl-compare-big">129 166 $</div>
-            </div>
-            <div class="ibl-compare-vs">VS</div>
-            <div class="ibl-compare-card ibl-dim">
-              <div class="ibl-compare-label">Placement corporatif</div>
-              <div class="ibl-compare-big">103 751 $</div>
-            </div>
-          </div>
-          <div class="calc-card calc-card-highlight" style="text-align:center">
-            <div class="calc-card-title" style="color:var(--g)">Impôt économisé grâce au concept AMG</div>
-            <div class="calc-big-number">92 992 $</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA fin de catégorie Analyse -->
-<div class="section-cta-row" style="background:var(--s2)">
-  <button class="btn-gold btn-gold-lg" onclick="openWaitlistModal()"><div class="btn-shine"></div>Réserver ma place →</button>
-</div>
-
-<!-- ════════════════════════════ ET IL Y A PLUS ══════════ -->
-<section class="opps-section" id="more">
-  <div style="max-width:1300px;margin:0 auto;text-align:center">
-    <div class="sec-label rx">Tout le reste</div>
-    <h2 class="sec-title rx">Et ce n'est pas tout.<br><em>Le reste du CRM aussi.</em></h2>
-    <p class="sec-sub rx">Boîte de réception intelligente, tâches, portefeuille de placements et d'assurances, prise de rendez-vous en ligne, import de votre clientèle, réseau de partenaires — chaque outil qu'on utilisait au quotidien est déjà dedans.</p>
-  </div>
-  <div class="opps-grid">
-    <div class="opp-card rx"><div class="opp-icon">📥</div><div class="opp-name">Boîte IA &amp; triage Gmail</div><div class="opp-desc">L'IA parcourt votre boîte Gmail, classe chaque courriel (action à poser, note au dossier ou à ignorer) et prépare une réponse. Vous approuvez d'un clic.</div><span class="opp-tag">IA · Approbation manuelle</span></div>
-    <div class="opp-card rx"><div class="opp-icon">✅</div><div class="opp-name">Tâches organisées par l'IA</div><div class="opp-desc">Vos tâches sont regroupées par priorité et les doublons sont détectés automatiquement. Fini la liste de 80 tâches où tout se ressemble.</div><span class="opp-tag">Groupes · Anti-doublons</span></div>
-    <div class="opp-card rx"><div class="opp-icon">📊</div><div class="opp-name">Placements &amp; assurances par client</div><div class="opp-desc">Chaque contrat de placement et chaque police d'assurance est rattaché au bon client — institution, compte, titulaire, produit — avec les documents joints, en privé et sécurisés.</div><span class="opp-tag">Portefeuille complet</span></div>
-    <div class="opp-card rx"><div class="opp-icon">🗓️</div><div class="opp-name">Réservation en ligne par le client</div><div class="opp-desc">Envoyez un lien : le client choisit lui-même son créneau et son type de rencontre, par Google Meet ou par téléphone. Tout tombe dans votre calendrier.</div><span class="opp-tag">Client autonome</span></div>
-    <div class="opp-card rx"><div class="opp-icon">📝</div><div class="opp-name">Formulaire client en ligne</div><div class="opp-desc">Le client remplit lui-même ses informations dans un formulaire sécurisé. Elles arrivent directement dans sa fiche — zéro ressaisie de votre côté.</div><span class="opp-tag">Zéro ressaisie</span></div>
-    <div class="opp-card rx"><div class="opp-icon">📦</div><div class="opp-name">Import de votre clientèle &amp; démarrage guidé</div><div class="opp-desc">Importez clients, ABF, actifs et passifs, polices et notes depuis votre ancien CRM, avec journal d'audit de chaque import. Un assistant vous guide : profil, coordonnées, numéro de certificat AMF.</div><span class="opp-tag">Multi-sources · Audité</span></div>
-    <div class="opp-card rx"><div class="opp-icon">🤝</div><div class="opp-name">Réseau de partenaires &amp; référencements</div><div class="opp-desc">Notaires, comptables, courtiers hypothécaires, avocats, planificateurs — gardez vos partenaires au même endroit et suivez chaque référence, à l'envoi ou au rendez-vous planifié.</div><span class="opp-tag">Références suivies</span></div>
-    <div class="opp-card rx"><div class="opp-icon">📱</div><div class="opp-name">Application installable sur mobile</div><div class="opp-desc">Installez FINOX sur votre téléphone ou votre tablette comme une vraie application. Vos dossiers vous suivent chez le client, au bureau ou en déplacement.</div><span class="opp-tag">Mobile · Tablette</span></div>
-  </div>
-</section>
-
-<!-- ═════���══════════════════════════ CTA FINAL ════════ -->
-<section class="final-section" id="cta">
-  <div class="final-inner">
-    <div class="final-eyebrow rx">Accès anticipé — Places limitées</div>
-    <h2 class="final-title rx">On l'a bâti pour nous.<br><em>On le partage avec vous.</em></h2>
-    <p class="final-sub rx">Faites partie des premiers courtiers à découvrir une nouvelle manière de travailler. Plus simple. Plus performante. Plus humaine.</p>
-
-    <button class="cta-submit-btn" onclick="openWaitlistModal()">Réserver ma place →</button>
-
-    <div class="spots-bar-row">
-      <div class="spots-track"><div class="spots-fill" style="width:60.8%"></div></div>
-      152 / 250 places remplies
-    </div>
-
-    <div class="trust-row">
-      <div class="trust-item"><div class="trust-check">✓</div>Accès anticipé</div>
-      <div class="trust-item"><div class="trust-check">✓</div>AMF-compatible</div>
-      <div class="trust-item"><div class="trust-check">✓</div>Google Workspace fourni</div>
-      <div class="trust-item"><div class="trust-check">✓</div>Places limitées</div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════ FOOTER ═══════════ -->
 <footer>
-  <div class="footer-logo">FINOX<span>·</span>OS</div>
-  <div class="footer-links">
-    <a href="#showcase" class="footer-link">Plateforme</a>
-    <a href="#abf"      class="footer-link">ABF</a>
-    <a href="#tools"    class="footer-link">Outils</a>
-    <a href="#ai"       class="footer-link">IA</a>
-    <a href="#cabinet"  class="footer-link">Cabinet</a>
-    <a href="#cta"      class="footer-link">Accès anticipé</a>
+  <div class="wrap">
+    <span>© 2026 Finox · FinoxOS</span>
+    <span>Les écrans montrés sur cette page sont des illustrations. Les noms et les données sont fictifs.</span>
   </div>
-  <div class="footer-copy">© 2025 Services Financiers Finox inc. · Québec · AMF-compatible</div>
 </footer>
 
-<!-- Tidio Chat Widget — replace YOUR_PUBLIC_KEY with your Tidio public key -->
-<!-- To set up: 1) Create free account at tidio.com 2) Get your public key 3) Replace below -->
-<!-- <script src="//code.tidio.co/YOUR_PUBLIC_KEY.js" async></script> -->
-
-<script src="finox.js"></script>
-<script>document.querySelectorAll(".lang-switch a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("finox-lang",a.dataset.lang)}catch(e){}})})</script>
+<script src="site.js"></script>
 </body>
 </html>
